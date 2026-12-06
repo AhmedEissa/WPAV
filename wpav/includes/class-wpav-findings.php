@@ -259,7 +259,10 @@ class WPAV_Findings {
 			$where[] = 'type = %s';
 			$vals[]  = $args['type'];
 		}
-		if ( $args['search'] ) {
+		if ( preg_match( '/^#(\d+)$/', (string) $args['search'], $m ) ) {
+			$where[] = 'id = %d'; // "#123" finds one issue (links from the quarantine).
+			$vals[]  = (int) $m[1];
+		} elseif ( $args['search'] ) {
 			$like    = '%' . $wpdb->esc_like( $args['search'] ) . '%';
 			$where[] = '(path LIKE %s OR title LIKE %s)';
 			$vals[]  = $like;

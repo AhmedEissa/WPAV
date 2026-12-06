@@ -2343,7 +2343,7 @@ class WPAV_User_Guard {
 	 * @param array $origin Origin data.
 	 * @return string
 	 */
-	private static function creator_label( array $origin ) {
+	public static function creator_label( array $origin ) {
 		$parts = array();
 		if ( ! empty( $origin['by'] ) ) {
 			$parts[] = sprintf( /* translators: %s: login */ __( 'user %s', 'wpav' ), self::login_of( (int) $origin['by'] ) );
