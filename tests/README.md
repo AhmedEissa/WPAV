@@ -35,6 +35,7 @@ Use XAMPP's `php.exe` and run the scripts from `tests/cli`.
 | `users.php trusted` | An approved administrator in wp-admin can still add administrators. Run with `WPAV_TEST_USER=1 WPAV_TEST_ADMIN=1` |
 | `database.php` | Option guard, role tampering, malware settings, scripts injected into posts and the Fix button. Run with `WPAV_TEST_USER=0` |
 | `mail.php` | E-mails are built with HTML and plain-text parts and an embedded logo |
+| `uninstall.php keep`, then `uninstall.php delete` | Deactivation removes the scheduled events and the uploads rule (the site owner's own `.htaccess` lines stay); deleting the plugin keeps all data unless "Delete all WPAV data" is on, and then removes tables, settings, the saved API key, account notes and the quarantine. Run last with `WPAV_TEST_USER=1 WPAV_TEST_ADMIN=1`, then `activate.php` to install WPAV again |
 
 Environment variables: `WPAV_TEST_USER` picks the acting user (`0` = no user,
 default `1`), `WPAV_TEST_ADMIN=1` makes the request look like a wp-admin

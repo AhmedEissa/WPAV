@@ -32,8 +32,8 @@
   "includes/class-wpav-db-scanner.php": "e1cdcf06bcbfa1f7c4afa2eed799d6b06d8559c8328636fe6cc90be73ea08c6b",
   "includes/class-wpav-diff.php": "fa3ab7e65f385e38a23993a2a447c192f11f921b9e1393fd99fb7f72a5fcdaa6",
   "includes/class-wpav-findings.php": "25b252dd008c005ac7ab94586619bfa14f489f08576dfd7a29e6ef22e835f4a1",
-  "includes/class-wpav-hardening.php": "8039183a0f9d83f9414bf709cbdcd5e0fa6ac4d8f9a82551d2620f207891a5e5",
-  "includes/class-wpav-health.php": "f1ec1cea05b33b04d327771cba74ee792a09026561b348df365e92540189c48f",
+  "includes/class-wpav-hardening.php": "589dcc594e79fee4345c576ca47f93d1c1b5c58033b2231d12af30442e886669",
+  "includes/class-wpav-health.php": "395ed54ed36337cf93006969ca7cfc68977338518a9e652ec3cfbf3435292cf2",
   "includes/class-wpav-install.php": "6e0731810f84168953566fab4978221b280230e4c534ef573353e722449e43cf",
   "includes/class-wpav-integrity.php": "767cab3e972161e1b279f46187415814c2c0d079f4c56baa36b9fd7b5ac59ce8",
   "includes/class-wpav-logger.php": "3b7636c120e61ff071e03b79259026b80fc5dd32e706145a42c1408dfa3e8b1c",
@@ -52,8 +52,8 @@
   "includes/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
   "index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
   "languages/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
-  "readme.txt": "82d0d574d923126fa7956145c088452a9ca0c1e93f7103678572dd932db411f8",
-  "uninstall.php": "7c6d651a9a9d280c76251db719e7ccac7e3b863133e76929b90c2108c4116ce6",
+  "readme.txt": "8bfd222cf65a560d0028460659b4faf0c762b976e4fb0ae6faad4e90d1d47ec6",
+  "uninstall.php": "8d4ba793898b31310038bec9324321ad39923133ca297c7d03d14026c1b6746b",
   "wpav.php": "d9a8a582cff5ae4516f095dad5cb3ef085547646ea9a7b9e49ce9893dcba719d"
  },
  "version": "1.0.0"

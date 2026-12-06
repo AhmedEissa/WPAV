@@ -210,7 +210,7 @@ class WPAV_Health {
 		// Claude.
 		$ai = WPAV_AI::status();
 		if ( in_array( $ai['state'], array( 'no_key', 'unreadable', 'error' ), true ) ) {
-			$add( 'ai', 2, __( 'Claude AI analysis is not working', 'wpav' ), $ai['message'], WPAV_Utils::admin_url( 'settings', array( 'tab' => 'ai' ) ) );
+			$add( 'ai', 2, 'no_key' === $ai['state'] ? __( 'Claude AI analysis is not set up yet', 'wpav' ) : __( 'Claude AI analysis is not working', 'wpav' ), $ai['message'], WPAV_Utils::admin_url( 'settings', array( 'tab' => 'ai' ) ) );
 		}
 		return $out;
 	}

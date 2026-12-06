@@ -307,18 +307,35 @@ class WPAV_Hardening {
 	 * Removes the rule.
 	 */
 	public static function remove_file_rules() {
+		delete_option( self::UPLOAD_CHECK );
 		$dir  = self::uploads_dir();
 		$file = $dir . '/.htaccess';
 		if ( ! $dir || ! is_file( $file ) ) {
 			return;
 		}
-		require_once ABSPATH . 'wp-admin/includes/misc.php';
-		insert_with_markers( $file, self::MARKER, array() );
-		$left = trim( preg_replace( '/^# (BEGIN|END) ' . self::MARKER . '\s*$/m', '', (string) @file_get_contents( $file ) ) ); // phpcs:ignore
-		if ( '' === $left ) {
-			@unlink( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+		$content = (string) @file_get_contents( $file ); // phpcs:ignore
+		if ( false === strpos( $content, '# BEGIN ' . self::MARKER ) ) {
+			return;
 		}
-		delete_option( self::UPLOAD_CHECK );
+		// The whole block goes, markers included: insert_with_markers() with
+		// no rules would leave the markers and WordPress's comment lines.
+		$rest = (string) preg_replace( self::block_pattern(), '', $content );
+		if ( '' === trim( $rest ) ) {
+			@unlink( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+		} else {
+			@file_put_contents( $file, $rest, LOCK_EX ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		}
+	}
+
+	/**
+	 * Regular expression for WPAV's block in an .htaccess file, from the
+	 * BEGIN line to the END line.
+	 *
+	 * @return string
+	 */
+	private static function block_pattern() {
+		$m = preg_quote( self::MARKER, '/' );
+		return '/^# BEGIN ' . $m . '[ \t]*\r?$.*?^# END ' . $m . '[ \t]*\r?$\R?/ms';
 	}
 
 	/**
@@ -399,8 +416,11 @@ class WPAV_Hardening {
 		if ( is_array( $check ) && null !== $check['ok'] ) {
 			return (bool) $check['ok'];
 		}
+		// Not tested yet: protected if WPAV's block holds the rule (an empty block does not count).
 		$file = self::uploads_dir() . '/.htaccess';
-		return is_readable( $file ) && false !== strpos( (string) @file_get_contents( $file ), '# BEGIN ' . self::MARKER ); // phpcs:ignore
+		return is_readable( $file )
+			&& preg_match( self::block_pattern(), (string) @file_get_contents( $file ), $block ) // phpcs:ignore
+			&& false !== strpos( $block[0], '<FilesMatch' );
 	}
 
 	/**

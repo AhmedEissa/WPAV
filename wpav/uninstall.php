@@ -50,11 +50,17 @@ function wpav_uninstall_site() {
 	}
 
 	// Rules WPAV added to uploads/.htaccess (normally already removed on deactivation).
+	// The whole block goes, markers included; the file too if nothing else is in it.
 	$uploads = wp_upload_dir( null, false );
 	$htfile  = untrailingslashit( wp_normalize_path( $uploads['basedir'] ) ) . '/.htaccess';
-	if ( is_file( $htfile ) && false !== strpos( (string) @file_get_contents( $htfile ), '# BEGIN WPAV' ) ) { // phpcs:ignore
-		require_once ABSPATH . 'wp-admin/includes/misc.php';
-		insert_with_markers( $htfile, 'WPAV', array() );
+	$content = is_file( $htfile ) ? (string) @file_get_contents( $htfile ) : ''; // phpcs:ignore
+	if ( false !== strpos( $content, '# BEGIN WPAV' ) ) {
+		$rest = (string) preg_replace( '/^# BEGIN WPAV[ \t]*\r?$.*?^# END WPAV[ \t]*\r?$\R?/ms', '', $content );
+		if ( '' === trim( $rest ) ) {
+			@unlink( $htfile ); // phpcs:ignore
+		} else {
+			@file_put_contents( $htfile, $rest, LOCK_EX ); // phpcs:ignore
+		}
 	}
 
 	// Tables.
