@@ -48,7 +48,8 @@ class WPAV_Notifier {
 	 * @param string $subject  Subject (without site name).
 	 * @param string $intro    First paragraph.
 	 * @param array  $facts    Label => value (values may contain line breaks).
-	 * @param array  $opts     { severity, advice (string[]), button (array(label, url)), throttle (key), ttl (seconds) }.
+	 * @param array  $opts     { severity, advice (string[]), button (array(label, url)), throttle (key), ttl (seconds),
+	 *                         force (send even when the hourly allowance is used up: for an alert that cannot wait for the digest) }.
 	 * @return bool Sent.
 	 */
 	public static function alert( $category, $subject, $intro, array $facts = array(), array $opts = array() ) {
@@ -60,6 +61,7 @@ class WPAV_Notifier {
 				'button'   => null,
 				'throttle' => '',
 				'ttl'      => HOUR_IN_SECONDS,
+				'force'    => false,
 			)
 		);
 		if ( ! self::category_enabled( $category ) ) {
@@ -72,7 +74,7 @@ class WPAV_Notifier {
 			}
 			set_transient( $key, 1, max( 60, (int) $opts['ttl'] ) );
 		}
-		if ( ! self::take_rate_slot( $opts['severity'] ) ) {
+		if ( ! self::take_rate_slot( $opts['severity'] ) && ! $opts['force'] ) {
 			self::add_to_backlog( $subject, $intro, $opts['severity'] );
 			return false;
 		}
@@ -210,6 +212,7 @@ class WPAV_Notifier {
 				'button'   => array( __( 'Open the Plugins screen', 'wpav' ), admin_url( 'plugins.php' ) ),
 				'throttle' => 'deactivated',
 				'ttl'      => 5 * MINUTE_IN_SECONDS,
+				'force'    => true, // A deactivated WPAV never sends the digest: now or never.
 			)
 		);
 	}

@@ -37,5 +37,14 @@ if ( is_blog_installed() ) {
 $result = wp_install( 'WPAV Test Site', $env['WP_ADMIN_USER'], $env['WP_ADMIN_EMAIL'], false, '', wp_slash( $env['WP_ADMIN_PASSWORD'] ) );
 update_option( 'siteurl', $env['SITE_URL'] );
 update_option( 'home', $env['SITE_URL'] );
-update_option( 'permalink_structure', '/%postname%/' );
 echo 'Installed. Admin user ID: ' . (int) $result['user_id'] . "\n";
+
+// Pretty permalinks need WordPress's rewrite rules in .htaccess. Apache serves
+// the site, but WordPress cannot tell on the command line and would write no
+// .htaccess: every REST request (/wp-json/) would then end in Apache's own 404
+// page, which breaks parts of wp-admin and the HTTP tests.
+global $wp_rewrite, $is_apache;
+$wp_rewrite->set_permalink_structure( '/%postname%/' );
+$is_apache = true;
+require_once ABSPATH . 'wp-admin/includes/misc.php';
+echo save_mod_rewrite_rules() ? "Rewrite rules written to .htaccess.\n" : "No .htaccess written: save Settings > Permalinks once.\n";

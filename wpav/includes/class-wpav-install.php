@@ -39,11 +39,14 @@ class WPAV_Install {
 	 * Deactivation hook.
 	 */
 	public static function deactivate() {
-		WPAV_Cron::clear_all();
 		WPAV_Hardening::remove_file_rules();
 		WPAV_Logger::log( 'plugin_deactivated', __( 'WPAV was deactivated.', 'wpav' ), 'high', WPAV_Utils::request_context() );
 		WPAV_Notifier::alert_deactivated();
 		delete_option( WPAV_Scanner::LOCK );
+		// Last, and once more at the very end of this request: nothing scheduled
+		// meanwhile (an e-mail digest, say) may stay behind for an inactive plugin.
+		WPAV_Cron::clear_all();
+		add_action( 'shutdown', array( 'WPAV_Cron', 'clear_all' ), PHP_INT_MAX );
 	}
 
 	/**

@@ -37,6 +37,9 @@ class WPAV_Scanner {
 	const PHP_EXT   = array( 'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phar', 'phps', 'pgif', 'shtml', 'inc' );
 	const MEDIA_EXT = array( 'jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'bmp', 'tif', 'tiff', 'heic', 'mp4', 'm4v', 'mov', 'webm', 'avi', 'mkv', 'mp3', 'wav', 'ogg', 'm4a', 'flac', 'pdf', 'zip', 'gz', 'tgz', 'rar', '7z', 'woff', 'woff2', 'ttf', 'otf', 'eot', 'psd', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'mo', 'wpress', 'sql', 'jpe' );
 	const IMAGE_EXT = array( 'jpg', 'jpeg', 'jpe', 'png', 'gif', 'webp', 'bmp', 'ico', 'svg', 'tif', 'tiff', 'avif' );
+
+	// Files read only in part (large files, media) are still hashed in chunks up to this size (256 MB) to verify them against the official checksums.
+	const STREAM_HASH_MAX = 268435456;
 	const CODE_EXT  = array( 'js', 'mjs', 'htaccess', 'ini', 'html', 'htm', 'svg', 'ico', 'txt', 'json', 'xml', 'css', 'pl', 'py', 'sh', 'cgi', 'asp', 'aspx', 'jsp' );
 
 	const DROPINS = array( 'advanced-cache.php', 'object-cache.php', 'db.php', 'db-error.php', 'install.php', 'maintenance.php', 'php-error.php', 'fatal-error-handler.php', 'sunrise.php', 'blog-deleted.php', 'blog-inactive.php', 'blog-suspended.php' );
@@ -856,13 +859,21 @@ class WPAV_Scanner {
 				return null;
 			}
 		} else {
-			$c['skipped']++;
 			$content = self::read_head_tail( $abs, $size );
 			$partial = true;
 		}
 
 		$sha256 = $partial ? '' : hash( 'sha256', $content );
-		$row    = array(
+		$md5    = null;
+		// A file read only in part is still verified where official checksums exist
+		// (WordPress 7 ships core files over 10 MB): its hashes are computed in chunks.
+		if ( $partial && $size <= self::STREAM_HASH_MAX && self::has_reference( $rel, $cls ) ) {
+			$hashes = self::stream_hashes( $abs );
+			if ( $hashes ) {
+				list( $md5, $sha256 ) = $hashes;
+			}
+		}
+		$row = array(
 			'path'   => $rel,
 			'sha256' => $sha256,
 			'size'   => $size,
@@ -871,12 +882,15 @@ class WPAV_Scanner {
 
 		// ---------------------------------------------------------------- Integrity
 		$verified = false;
-		if ( ! $partial ) {
-			$verified = self::check_integrity( $rel, $cls, $content, $sha256, $is_php_ext );
+		if ( ! $partial || null !== $md5 ) {
+			$verified = self::check_integrity( $rel, $cls, $partial ? null : $content, $sha256, $is_php_ext, $md5 );
 			if ( true === $verified ) {
 				$c['verified']++;
 				return $row; // Official, unmodified file: nothing else to check.
 			}
+		}
+		if ( $partial && ! $is_media ) {
+			$c['skipped']++; // Too big to analyse in full: only its beginning and end are checked.
 		}
 
 		// ---------------------------------------------------------------- Content
@@ -1139,18 +1153,20 @@ class WPAV_Scanner {
 	 *
 	 * @param string $rel        Relative path.
 	 * @param array  $cls        Classification.
-	 * @param string $content    Content.
-	 * @param string $sha256     SHA-256.
-	 * @param bool   $is_php_ext Whether PHP.
+	 * @param string|null $content    Content, or null when the file was too big to load (hashes given).
+	 * @param string      $sha256     SHA-256.
+	 * @param bool        $is_php_ext Whether PHP.
+	 * @param string|null $md5        MD5 when already computed.
 	 * @return bool|array True = verified original, false = no reference, array = finding.
 	 */
-	private static function check_integrity( $rel, array $cls, $content, $sha256, $is_php_ext ) {
+	private static function check_integrity( $rel, array $cls, $content, $sha256, $is_php_ext, $md5 = null ) {
 		$area = $cls['area'];
+		$md5  = null !== $md5 ? $md5 : md5( (string) $content );
 
 		if ( ( 'core' === $area || 'root' === $area || in_array( $rel, WPAV_Integrity::CORE_CONTENT_KEEP, true ) ) && self::$state['core_ok'] ) {
 			$sums = WPAV_Integrity::core_checksums( false );
 			if ( isset( $sums[ $rel ] ) ) {
-				if ( WPAV_Integrity::in_hashes( md5( $content ), $sums[ $rel ] ) ) {
+				if ( WPAV_Integrity::in_hashes( $md5, $sums[ $rel ] ) ) {
 					return true;
 				}
 				self::$state['mismatch']++;
@@ -1207,14 +1223,16 @@ class WPAV_Scanner {
 			if ( isset( $files[ $cls['sub'] ] ) ) {
 				self::$state['cmp'][ $key ]['files']++;
 				$expected = $files[ $cls['sub'] ];
-				$ok       = ! empty( $expected['sha256'] ) ? WPAV_Integrity::in_hashes( $sha256, $expected['sha256'] ) : WPAV_Integrity::in_hashes( md5( $content ), $expected['md5'] );
+				$ok       = ! empty( $expected['sha256'] ) ? WPAV_Integrity::in_hashes( $sha256, $expected['sha256'] ) : WPAV_Integrity::in_hashes( $md5, $expected['md5'] );
 				if ( $ok ) {
 					return true;
 				}
 				// Line-ending conversions (FTP in ASCII mode) are not tampering.
-				$normalized = str_replace( "\r\n", "\n", $content );
-				if ( $normalized !== $content && WPAV_Integrity::hash_matches( $normalized, $expected ) ) {
-					return true;
+				if ( null !== $content ) {
+					$normalized = str_replace( "\r\n", "\n", $content );
+					if ( $normalized !== $content && WPAV_Integrity::hash_matches( $normalized, $expected ) ) {
+						return true;
+					}
 				}
 				self::$state['cmp'][ $key ]['bad']++;
 				$name = 'plugin' === $area ? self::$state['components']['plugins'][ $cls['component'] ]['name'] : self::$state['components']['themes'][ $cls['component'] ]['name'];
@@ -1335,6 +1353,53 @@ class WPAV_Scanner {
 		}
 		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		return $head . "\n" . $tail;
+	}
+
+	/**
+	 * Whether official checksums exist for a file (WordPress core, or a
+	 * plugin or theme from WordPress.org), so it can be verified.
+	 *
+	 * @param string $rel Relative path.
+	 * @param array  $cls Classification.
+	 * @return bool
+	 */
+	private static function has_reference( $rel, array $cls ) {
+		$area = $cls['area'];
+		if ( 'core' === $area || 'root' === $area || in_array( $rel, WPAV_Integrity::CORE_CONTENT_KEEP, true ) ) {
+			if ( ! self::$state['core_ok'] ) {
+				return false;
+			}
+			$sums = WPAV_Integrity::core_checksums( false );
+			return is_array( $sums ) && isset( $sums[ $rel ] );
+		}
+		return ( 'plugin' === $area || 'theme' === $area ) && $cls['verified'] && '' !== $cls['sub'];
+	}
+
+	/**
+	 * MD5 and SHA-256 of a file, read in 1 MB pieces so even very large files
+	 * never have to fit in memory.
+	 *
+	 * @param string $abs Path.
+	 * @return string[]|null array( md5, sha256 ), or null when the file cannot be read.
+	 */
+	private static function stream_hashes( $abs ) {
+		$fh = @fopen( $abs, 'rb' ); // phpcs:ignore
+		if ( ! $fh ) {
+			return null;
+		}
+		$md5 = hash_init( 'md5' );
+		$sha = hash_init( 'sha256' );
+		while ( ! feof( $fh ) ) {
+			$chunk = fread( $fh, MB_IN_BYTES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+			if ( false === $chunk ) {
+				fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+				return null;
+			}
+			hash_update( $md5, $chunk );
+			hash_update( $sha, $chunk );
+		}
+		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+		return array( hash_final( $md5 ), hash_final( $sha ) );
 	}
 
 	/**

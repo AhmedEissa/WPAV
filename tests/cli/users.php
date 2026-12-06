@@ -40,28 +40,6 @@ function wpav_t_qrec( $login ) {
 }
 
 /**
- * Bodies of the e-mails captured since a time whose subject contains a text
- * (needs tests/mock/wpav-test-mail.php on the test site).
- *
- * @param int    $since   Unix time.
- * @param string $subject Part of the subject.
- * @return string[]|null Null when e-mails are not captured.
- */
-function wpav_t_mails( $since, $subject ) {
-	if ( ! function_exists( 'wpav_test_mail_dir' ) ) {
-		return null;
-	}
-	$out = array();
-	foreach ( (array) glob( wpav_test_mail_dir() . '/*.json' ) as $f ) {
-		$m = json_decode( (string) file_get_contents( $f ), true );
-		if ( filemtime( $f ) >= $since && is_array( $m ) && false !== strpos( (string) $m['subject'], $subject ) ) {
-			$out[] = (string) file_get_contents( substr( $f, 0, -5 ) . '.html' );
-		}
-	}
-	return $out;
-}
-
-/**
  * Checks that the "account deleted" e-mail still lists the account's details
  * (they must be collected before the account is deleted).
  *
@@ -69,7 +47,7 @@ function wpav_t_mails( $since, $subject ) {
  * @param string $email The account's e-mail address (only shown in the details).
  */
 function wpav_t_mail_check( $since, $email ) {
-	$mails = wpav_t_mails( $since, 'Unauthorized account deleted' );
+	$mails = wpav_mails( $since, 'Unauthorized account deleted' );
 	if ( null === $mails ) {
 		echo "  (e-mail check skipped: tests/mock/wpav-test-mail.php is not installed)\n";
 		return;
@@ -148,7 +126,7 @@ if ( 'untrusted' === $mode ) {
 	// The audit must not report the account it just deleted as "hidden".
 	$hidden = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}wpav_findings WHERE type = 'user_hidden' AND file_hash = %s", 'hidden-' . $sql_uid ) );
 	wpav_t_check( 'no false "hidden administrator" finding', 0 === $hidden, $hidden . ' finding(s)' );
-	$alerts = wpav_t_mails( $since, 'Hidden administrator' );
+	$alerts = wpav_mails( $since, 'Hidden administrator' );
 	if ( null !== $alerts ) {
 		wpav_t_check( 'no false "hidden administrator" e-mail', 0 === count( $alerts ), count( $alerts ) . ' e-mail(s)' );
 	}

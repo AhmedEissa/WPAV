@@ -62,6 +62,28 @@ function wpav_run_scan( $trigger = 'manual' ) {
 	return get_option( WPAV_Scanner::LAST );
 }
 
+/**
+ * Bodies of the e-mails captured since a time whose subject contains a text
+ * (needs tests/mock/wpav-test-mail.php on the test site).
+ *
+ * @param int    $since   Unix time.
+ * @param string $subject Part of the subject.
+ * @return string[]|null Null when e-mails are not captured.
+ */
+function wpav_mails( $since, $subject ) {
+	if ( ! function_exists( 'wpav_test_mail_dir' ) ) {
+		return null;
+	}
+	$out = array();
+	foreach ( (array) glob( wpav_test_mail_dir() . '/*.json' ) as $f ) {
+		$m = json_decode( (string) file_get_contents( $f ), true );
+		if ( filemtime( $f ) >= $since && is_array( $m ) && false !== strpos( (string) $m['subject'], $subject ) ) {
+			$out[] = (string) file_get_contents( substr( $f, 0, -5 ) . '.html' );
+		}
+	}
+	return $out;
+}
+
 register_shutdown_function(
 	static function () {
 		global $wpav_failures;

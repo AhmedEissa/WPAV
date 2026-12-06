@@ -15,6 +15,11 @@ Never run them against a live site.
    and `WP_ADMIN_EMAIL`.
 3. `php tests/cli/install-site.php`, then copy `wpav/` to
    `wp-content/plugins/wpav` and run `php tests/cli/activate.php`.
+   `install-site.php` turns on pretty permalinks and writes WordPress's
+   rewrite rules to the site's `.htaccess`. Without them the REST API
+   (`/wp-json/`) answers with Apache's 404 page, which breaks parts of
+   wp-admin and `hardening-http.php`. On a site installed another way, save
+   Settings → Permalinks once.
 4. Optional, to check the alert e-mails: copy `tests/mock/wpav-test-mail.php`
    to the site's `wp-content/mu-plugins/` and add
    `define( 'WPAV_TEST_MAIL_DIR', '<this repository>/tests/mail' );` to its
@@ -35,6 +40,10 @@ Use XAMPP's `php.exe` and run the scripts from `tests/cli`.
 | `users.php trusted` | An approved administrator in wp-admin can still add administrators. Run with `WPAV_TEST_USER=1 WPAV_TEST_ADMIN=1` |
 | `database.php` | Option guard, role tampering, malware settings, scripts injected into posts and the Fix button. Run with `WPAV_TEST_USER=0` |
 | `mail.php` | E-mails are built with HTML and plain-text parts and an embedded logo |
+| `ai.php` | Claude integration against the local mock in `tests/mock` (set-up in the script): key handling, connection test, verdicts acted upon during a scan, and what is sent to the API (no secrets, no server paths) |
+| `hardening-http.php` | Hardening as an attacker meets it, over real HTTP requests: usernames stay hidden (REST user list, `?author=` scans, users sitemap, oEmbed), XML-RPC is refused, the WordPress version is hidden, security headers are sent, application passwords are off. Needs working rewrite rules (setup step 3) |
+| `large-file.php` | A core file too big to read in full (WordPress 7 ships one of 13 MB) is still verified against the official checksum: a change in its middle is found and the original restored. Run with `WPAV_TEST_USER=0` |
+| `update-core.php` | Updates the site to the newest WordPress release with the normal core updater while WPAV is active, then lists what WPAV logged and found meanwhile (it should find nothing). Run with `WPAV_TEST_USER=1 WPAV_TEST_ADMIN=1` |
 | `uninstall.php keep`, then `uninstall.php delete` | Deactivation removes the scheduled events and the uploads rule (the site owner's own `.htaccess` lines stay); deleting the plugin keeps all data unless "Delete all WPAV data" is on, and then removes tables, settings, the saved API key, account notes and the quarantine. Run last with `WPAV_TEST_USER=1 WPAV_TEST_ADMIN=1`, then `activate.php` to install WPAV again |
 
 Environment variables: `WPAV_TEST_USER` picks the acting user (`0` = no user,

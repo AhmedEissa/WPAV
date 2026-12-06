@@ -134,9 +134,18 @@ if ( 'keep' === $phase ) {
 	wpav_check( 'plugin was active', is_plugin_active( $plugin ) );
 	wpav_check( 'uploads rule in place', wpav_u_rule( $htfile ) && WPAV_Hardening::uploads_protected() );
 	file_put_contents( $htfile, (string) file_get_contents( $htfile ) . "\n" . $own . "\n" );
+	// The hourly e-mail allowance is used up, as during an attack: the alert must still go out.
+	update_option( WPAV_Notifier::RATE, array( 'start' => time(), 'count' => 999 ), false );
+	delete_transient( 'wpav_nt_' . md5( 'deactivated' ) );
+	$since = time();
 	deactivate_plugins( $plugin );
 	wpav_check( 'plugin inactive', ! is_plugin_active( $plugin ) );
 	wpav_check( 'scheduled events removed', 0 === wpav_u_events(), wpav_u_events() . ' left' );
+	$mails = wpav_mails( $since, 'WPAV was deactivated' );
+	if ( null !== $mails ) {
+		wpav_check( 'deactivation e-mail sent although the hourly allowance was used up', count( $mails ) > 0, count( $mails ) . ' e-mail(s)' );
+	}
+	delete_option( WPAV_Notifier::RATE );
 	wpav_check( 'uploads no longer reported as protected', ! WPAV_Hardening::uploads_protected() );
 	wpav_u_rule_gone( $htfile, $own );
 	wpav_check( 'findings, settings and quarantine kept', count( $tables ) === wpav_u_tables( $tables ) && wpav_u_rows( $wpdb->options, 'option_name' ) > 0 && is_dir( $qdir ) );
