@@ -1,0 +1,680 @@
+{
+ "version": "2026.12.06",
+ "count": 59,
+ "signatures": [
+  {
+   "id": "WPAV-PHP-001",
+   "name": "Executes hidden (decoded) code",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "php",
+    "db"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/OmV2YWx8YXNzZXJ0KVxzKlwoXHMqKD86QFxzKik/KD86YmFzZTY0X2RlY29kZXxnemluZmxhdGV8Z3p1bmNvbXByZXNzfGd6ZGVjb2RlfHN0cl9yb3QxM3xzdHJyZXZ8Y29udmVydF91dWRlY29kZXxoZXgyYmlufHJhd3VybGRlY29kZXx1cmxkZWNvZGUpXHMqXCh+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-002",
+   "name": "Executes code downloaded from the internet",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/OmV2YWx8YXNzZXJ0KVxzKlwoXHMqKD86QFxzKik/KD86ZmlsZV9nZXRfY29udGVudHN8d3BfcmVtb3RlX3JldHJpZXZlX2JvZHl8Y3VybF9leGVjfHN0cmVhbV9nZXRfY29udGVudHMpXHMqXCh+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-003",
+   "name": "Runs code or commands sent by a visitor (web shell)",
+   "sev": "critical",
+   "score": 95,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/OmV2YWx8YXNzZXJ0fHN5c3RlbXxzaGVsbF9leGVjfHBhc3N0aHJ1fGV4ZWN8cG9wZW58cHJvY19vcGVufHBjbnRsX2V4ZWN8Y3JlYXRlX2Z1bmN0aW9uKVxzKlwoXHMqKD86QFxzKik/KD86KD86c3RyaXBzbGFzaGVzfHRyaW18YmFzZTY0X2RlY29kZXxnemluZmxhdGV8Z3p1bmNvbXByZXNzfGd6ZGVjb2RlfHN0cl9yb3QxM3xzdHJyZXZ8Y29udmVydF91dWRlY29kZXxoZXgyYmlufHJhd3VybGRlY29kZXx1cmxkZWNvZGUpXHMqXChccyopKlwkXyg/OkdFVHxQT1NUfFJFUVVFU1R8Q09PS0lFfFNFUlZFUnxGSUxFUylcYn5p"
+  },
+  {
+   "id": "WPAV-PHP-004",
+   "name": "Calls a function named by the visitor (web shell)",
+   "sev": "critical",
+   "score": 95,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "fkA/XCRfKD86R0VUfFBPU1R8UkVRVUVTVHxDT09LSUV8U0VSVkVSKVxzKlxbXHMqWydcIl0/W1x3LV0qWydcIl0/XHMqXF1ccypcKH5p"
+  },
+  {
+   "id": "WPAV-PHP-005",
+   "name": "Shell command built from visitor input",
+   "sev": "high",
+   "score": 70,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fmBbXmBcclxuXXswLDQwfVwkXyg/OkdFVHxQT1NUfFJFUVVFU1R8Q09PS0lFKVxiW15gXHJcbl17MCw4MH1gfg=="
+  },
+  {
+   "id": "WPAV-PHP-006",
+   "name": "Includes a file chosen by the visitor",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/OmluY2x1ZGV8cmVxdWlyZSkoPzpfb25jZSk/XHMqXCg/XHMqKD86QFxzKik/XCRfKD86R0VUfFBPU1R8UkVRVUVTVHxDT09LSUUpXGJ+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-007",
+   "name": "Loads PHP code from an image or backup file",
+   "sev": "high",
+   "score": 70,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/OmluY2x1ZGV8cmVxdWlyZSkoPzpfb25jZSk/XHMqXCg/XHMqWydcIl1bXidcIlxyXG5dezAsMjUwfVwuKD86aWNvfHBuZ3xqcGU/Z3xnaWZ8d2VicHxibXB8YmFrfHN3cHx0bXB8bG9nKVsnXCJdfmk="
+  },
+  {
+   "id": "WPAV-PHP-008",
+   "name": "Includes a file through an encoded path",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/OmluY2x1ZGV8cmVxdWlyZSkoPzpfb25jZSk/XHMqXCg/XHMqWydcIl0oPzpcXCg/OlswLTddezN9fHhbMC05YS1mQS1GXXsyfSkpezQsfX5p"
+  },
+  {
+   "id": "WPAV-PHP-009",
+   "name": "Variable name hidden with escape codes",
+   "sev": "critical",
+   "score": 85,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "flwkXHtccypbJ1wiXSg/OlxcKD86eFswLTlhLWZBLUZdezJ9fFswLTddezN9KSl7Myx9fg=="
+  },
+  {
+   "id": "WPAV-PHP-010",
+   "name": "Decodes a payload in several layers",
+   "sev": "high",
+   "score": 60,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/Omd6aW5mbGF0ZXxnenVuY29tcHJlc3N8Z3pkZWNvZGV8c3RyX3JvdDEzfGNvbnZlcnRfdXVkZWNvZGUpXHMqXChccyooPzpiYXNlNjRfZGVjb2RlfHN0cl9yb3QxM3xzdHJyZXZ8Z3ppbmZsYXRlfHJhd3VybGRlY29kZSlccypcKH5p"
+  },
+  {
+   "id": "WPAV-PHP-011",
+   "name": "Code execution through the removed /e regex modifier",
+   "sev": "high",
+   "score": 70,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKXByZWdfcmVwbGFjZVxzKlwoXHMqWydcIl0oW15cd1xzXFwnXCJdKSg/Oig/IVwxKS4pezEsMzAwfVwxW2ltc3h1QURTVVhKXSplW2ltc3h1QURTVVhKXSpbJ1wiXVxzKix+"
+  },
+  {
+   "id": "WPAV-PHP-012",
+   "name": "Function name hidden in character codes",
+   "sev": "high",
+   "score": 65,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/Oig/PCFbXHc+OiRdKWNoclxzKlwoXHMqKD86XGR7MiwzfXwweFswLTlhLWZBLUZdezJ9KVxzKlwpXHMqXC5ccyopezYsfX5p"
+  },
+  {
+   "id": "WPAV-PHP-013",
+   "name": "Uses a code-execution function as a callback",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/OmFycmF5Xyg/Om1hcHxmaWx0ZXJ8d2Fsayg/Ol9yZWN1cnNpdmUpP3xyZWR1Y2UpfHVbYWtdP3NvcnR8Y2FsbF91c2VyX2Z1bmMoPzpfYXJyYXkpP3xmb3J3YXJkX3N0YXRpY19jYWxsKD86X2FycmF5KT98cmVnaXN0ZXJfc2h1dGRvd25fZnVuY3Rpb258cmVnaXN0ZXJfdGlja19mdW5jdGlvbnxpdGVyYXRvcl9hcHBseXxzZXRfZXJyb3JfaGFuZGxlcnxzZXRfZXhjZXB0aW9uX2hhbmRsZXJ8b2Jfc3RhcnQpXHMqXChccyooPzpbXjtdezAsMTIwfSxccyopP1snXCJdKD86YXNzZXJ0fGV2YWx8c3lzdGVtfHNoZWxsX2V4ZWN8cGFzc3RocnV8ZXhlY3xwb3Blbnxwcm9jX29wZW58Y3JlYXRlX2Z1bmN0aW9ufHBjbnRsX2V4ZWMpWydcIl1+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-014",
+   "name": "Builds a function from hidden or visitor-supplied code",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKWNyZWF0ZV9mdW5jdGlvblxzKlwoW147XXswLDIwMH0oPzpiYXNlNjRfZGVjb2RlfGd6aW5mbGF0ZXxnenVuY29tcHJlc3N8c3RyX3JvdDEzfHN0cnJldnxcJF8oPzpHRVR8UE9TVHxSRVFVRVNUfENPT0tJRSkpfmk="
+  },
+  {
+   "id": "WPAV-PHP-015",
+   "name": "Known web shell or hacking tool",
+   "sev": "critical",
+   "score": 95,
+   "auto": 1,
+   "t": [
+    "php",
+    "html"
+   ],
+   "p": "flxiKD86RmlsZXNNYW58YjM3NGt8cjU3c2hlbGx8Yzk5c2hlbGx8YzEwMHNoZWxsfEluZG9YcGxvaXR8QW5vbnltb3VzRm94fFdTT3NldGNvb2tpZXx3c29fdmVyc2lvbnwwYnl0M20xbjF8QUxGQV9EQVRBfExlYWZccypQSFBNYWlsZXJ8UHJpdjhccypNYWlsZXJ8eExlZXQoPzpTaGVsbHxccytTaGVsbCl8QW5pLVNoZWxsfFN5UmlBblxzKlNoM2xsfFBocFNweXxTbmlwZXJfU0F8TG9jdXM3cylcYn5p"
+  },
+  {
+   "id": "WPAV-PHP-016",
+   "name": "Password-protected backdoor switch",
+   "sev": "high",
+   "score": 70,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "flxiaWZccypcKFxzKig/Omlzc2V0XHMqXChccyopP1wkXyg/OkNPT0tJRXxQT1NUfEdFVHxSRVFVRVNUfFNFUlZFUilccypcW1teXF1dezEsNjB9XF1ccypcKT9ccyooPzomJnxhbmQpXHMqKD86bWQ1fHNoYTF8Y3JjMzJ8aGFzaClccypcKFxzKlwkXyg/OkNPT0tJRXxQT1NUfEdFVHxSRVFVRVNUfFNFUlZFUilccypcW35p"
+  },
+  {
+   "id": "WPAV-PHP-018",
+   "name": "Creates an administrator account",
+   "sev": "high",
+   "score": 75,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKXdwXyg/OmNyZWF0ZXxpbnNlcnQpX3VzZXJccypcKCg/Oig/IWZ1bmN0aW9uXGIpW1xzXFNdKXswLDYwMH0/KD86c2V0X3JvbGVccypcKFxzKlsnXCJdYWRtaW5pc3RyYXRvclsnXCJdfFsnXCJdcm9sZVsnXCJdXHMqPT5ccypbJ1wiXWFkbWluaXN0cmF0b3JbJ1wiXSl+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-019",
+   "name": "Hides user accounts from the Users screen",
+   "sev": "high",
+   "score": 70,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "flxicXVlcnlfd2hlcmVccyo9XHMqc3RyX3JlcGxhY2VccypcKFxzKlsnXCJdV0hFUkVccysxPTFbJ1wiXX5p"
+  },
+  {
+   "id": "WPAV-PHP-020",
+   "name": "Removes a plugin from the Plugins screen",
+   "sev": "medium",
+   "score": 40,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "flxidW5zZXRccypcKFxzKlwkXHcrXHMqXFtccyooPzpwbHVnaW5fYmFzZW5hbWVccypcKFxzKl9fRklMRV9fXHMqXCl8WydcIl1bXHcuLV0rL1tcdy4tXStcLnBocFsnXCJdKVxzKlxdXHMqXCl+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-021",
+   "name": "Writes decoded data to a file",
+   "sev": "medium",
+   "score": 30,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/OmZpbGVfcHV0X2NvbnRlbnRzfGZ3cml0ZXxmcHV0cylccypcKFteO117MCwyMDB9Pyg/Omd6aW5mbGF0ZXxnenVuY29tcHJlc3N8c3RyX3JvdDEzfGhleDJiaW58YmFzZTY0X2RlY29kZSlccypcKH5p"
+  },
+  {
+   "id": "WPAV-PHP-022",
+   "name": "File uploader that keeps the uploaded name",
+   "sev": "medium",
+   "score": 40,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKW1vdmVfdXBsb2FkZWRfZmlsZVxzKlwoXHMqXCRfRklMRVNccypcW1teXF1dK1xdXHMqXFtccypbJ1wiXXRtcF9uYW1lWydcIl1ccypcXVxzKixccyooPzpbJ1wiXVteJ1wiXSpbJ1wiXVxzKlwuXHMqKT9cJF9GSUxFU1xzKlxbW15cXV0rXF1ccypcW1xzKlsnXCJdbmFtZVsnXCJdXHMqXF1+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-023",
+   "name": "Reverse shell",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "flsnXCJdXHMqL2Jpbi8oPzpiYXx6fGt8ZGEpP3NoXHMrLWlcYn5p"
+  },
+  {
+   "id": "WPAV-PHP-024",
+   "name": "Sends e-mail built from visitor input (spam mailer)",
+   "sev": "high",
+   "score": 65,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKW1haWxccypcKFxzKig/OnN0cmlwc2xhc2hlc1xzKlwoXHMqKT9cJF8oPzpQT1NUfEdFVHxSRVFVRVNUKVxzKlxbfmk="
+  },
+  {
+   "id": "WPAV-PHP-025",
+   "name": "Obfuscation through the GLOBALS array",
+   "sev": "high",
+   "score": 65,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "flwkR0xPQkFMU1xzKlxbXHMqWydcIl1bXidcIl17MSw0MH1bJ1wiXVxzKlxdXHMqXFtccypcZCtccypcXVxzKlwuXHMqXCRHTE9CQUxTXHMqXFt+"
+  },
+  {
+   "id": "WPAV-PHP-026",
+   "name": "Long hex-encoded string",
+   "sev": "medium",
+   "score": 20,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/OlxceFswLTlhLWZBLUZdezJ9KXsyNCx9fg=="
+  },
+  {
+   "id": "WPAV-PHP-027",
+   "name": "Very long encoded data block",
+   "sev": "low",
+   "score": 10,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "flsnXCJdW0EtWmEtejAtOSsvXXszMDAwLH09ezAsMn1bJ1wiXX4="
+  },
+  {
+   "id": "WPAV-PHP-030",
+   "name": "Logs a visitor in from a URL parameter",
+   "sev": "high",
+   "score": 65,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "flwkXyg/OkdFVHxQT1NUfFJFUVVFU1R8Q09PS0lFKVxzKlxbW15cXV17MSw2MH1cXVtcc1xTXXswLDQwMH0/KD88IVtcdz46JF0pd3Bfc2V0X2F1dGhfY29va2llXHMqXCh+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-033",
+   "name": "Known WordPress malware loader (wp-vcd family)",
+   "sev": "critical",
+   "score": 95,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "flxid3BfdmNkXGJ8XCR0bXBjb250ZW50XHMqPVxzKkA/XHMqZmlsZV9nZXRfY29udGVudHNccypcKFxzKlsnXCJdaHR0cHM/Oi8vfmk="
+  },
+  {
+   "id": "WPAV-PHP-034",
+   "name": "Downloads remote code into a PHP file",
+   "sev": "high",
+   "score": 75,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/OmZpbGVfcHV0X2NvbnRlbnRzfGZvcGVuKVxzKlwoXHMqW147XXswLDE1MH1cLnBocFsnXCJdW147XXswLDIwMH0oPzpmaWxlX2dldF9jb250ZW50c3xjdXJsX2V4ZWN8d3BfcmVtb3RlX3JldHJpZXZlX2JvZHkpXHMqXChccypbJ1wiXWh0dHBzPzovL35p"
+  },
+  {
+   "id": "WPAV-PHP-035",
+   "name": "Executes code hidden in image metadata",
+   "sev": "high",
+   "score": 70,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKWV4aWZfcmVhZF9kYXRhXHMqXChbXjtdezAsMjAwfVwpO1tcc1xTXXswLDMwMH0/KD88IVtcdz46JF0pKD86ZXZhbHxhc3NlcnR8cHJlZ19yZXBsYWNlfGNyZWF0ZV9mdW5jdGlvbilccypcKH5p"
+  },
+  {
+   "id": "WPAV-PHP-036",
+   "name": "Executes code stored in the database",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKSg/OmV2YWx8YXNzZXJ0KVxzKlwoXHMqKD86QFxzKik/KD86Z2V0X29wdGlvbnxnZXRfc2l0ZV9vcHRpb258Z2V0X3RyYW5zaWVudHxnZXRfdXNlcl9tZXRhfGdldF9wb3N0X21ldGF8XCR3cGRiXHMqLT5ccypnZXRfdmFyKVxzKlwofmk="
+  },
+  {
+   "id": "WPAV-PHP-037",
+   "name": "Unserializes visitor input (object injection)",
+   "sev": "medium",
+   "score": 25,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKXVuc2VyaWFsaXplXHMqXChccyooPzpzdHJpcHNsYXNoZXNccypcKFxzKik/KD86YmFzZTY0X2RlY29kZVxzKlwoXHMqKT9cJF8oPzpHRVR8UE9TVHxSRVFVRVNUfENPT0tJRSlcYn5p"
+  },
+  {
+   "id": "WPAV-PHP-038",
+   "name": "Calls a variable function with visitor input",
+   "sev": "medium",
+   "score": 35,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+Ol0pXCRcdytccypcKFxzKig/OkBccyopPyg/OnN0cmlwc2xhc2hlc1xzKlwoXHMqKT9cJF8oPzpHRVR8UE9TVHxSRVFVRVNUfENPT0tJRSlccypcW34="
+  },
+  {
+   "id": "WPAV-PHP-040",
+   "name": "Function name written backwards",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKXN0cnJldlxzKlwoXHMqWydcIl0oPzplZG9jZWRfNDZlc2FifGxhdmV8dHJlc3NhfGV0YWxmbml6Z3xtZXRzeXN8Y2V4ZV9sbGVoc3x1cmh0c3NhcHxub2l0Y251Zl9ldGFlcmMpWydcIl1+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-041",
+   "name": "Function name hidden with ROT13",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "php"
+   ],
+   "p": "fig/PCFbXHc+OiRdKXN0cl9yb3QxM1xzKlwoXHMqWydcIl0oPzpvbmZyNjRfcXJwYnFyfHJpbnl8bmZmcmVnfHRtdmFzeW5ncnxmbGZncnp8ZnVyeXlfcmtycHxjbmZmZ3VlaHxwZXJuZ3Jfc2hhcGd2YmEpWydcIl1+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-043",
+   "name": "Sends data to a Telegram bot",
+   "sev": "medium",
+   "score": 35,
+   "auto": 0,
+   "t": [
+    "php",
+    "js"
+   ],
+   "p": "fmFwaVwudGVsZWdyYW1cLm9yZy9ib3R+aQ=="
+  },
+  {
+   "id": "WPAV-PHP-044",
+   "name": "Reads the submitted login password",
+   "sev": "medium",
+   "score": 30,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "flwkXyg/OlBPU1R8UkVRVUVTVClccypcW1xzKlsnXCJdcHdkWydcIl1ccypcXVtcc1xTXXswLDYwMH0/KD86KD88IVtcdz46JF0pKD86bWFpbHx3cF9tYWlsfGZpbGVfcHV0X2NvbnRlbnRzfGZ3cml0ZXx3cF9yZW1vdGVfcG9zdHxjdXJsX2V4ZWMpXHMqXCgpfmk="
+  },
+  {
+   "id": "WPAV-PHP-045",
+   "name": "Disables WordPress security checks for a hidden user",
+   "sev": "high",
+   "score": 60,
+   "auto": 0,
+   "t": [
+    "php"
+   ],
+   "p": "fmFkZF8oPzphY3Rpb258ZmlsdGVyKVxzKlwoXHMqWydcIl0oPzpwcmVfdXNlcl9xdWVyeXx2aWV3c191c2VycylbJ1wiXVtcc1xTXXswLDgwMH0/dXNlcl9sb2dpblxzKig/OiE9fDw+fE5PVFxzK0lOKX5p"
+  },
+  {
+   "id": "WPAV-TEST-001",
+   "name": "WPAV test file (harmless detection test)",
+   "sev": "critical",
+   "score": 100,
+   "auto": 1,
+   "t": [
+    "any"
+   ],
+   "p": "fldQQVYtVEVTVC1NQUxXQVJFLVNJR05BVFVSRS03RjNBOUN+"
+  },
+  {
+   "id": "WPAV-JS-001",
+   "name": "Packed JavaScript",
+   "sev": "low",
+   "score": 10,
+   "auto": 0,
+   "t": [
+    "js",
+    "html",
+    "db"
+   ],
+   "p": "fmV2YWxccypcKFxzKmZ1bmN0aW9uXHMqXChccypwXHMqLFxzKmFccyosXHMqY1xzKixccyprXHMqLFxzKmVccyosXHMqW3JkXVxzKlwpfg=="
+  },
+  {
+   "id": "WPAV-JS-002",
+   "name": "Script hidden in a long character-code list",
+   "sev": "high",
+   "score": 60,
+   "auto": 0,
+   "t": [
+    "js",
+    "html",
+    "db",
+    "php"
+   ],
+   "p": "flN0cmluZ1wuZnJvbUNoYXJDb2RlXHMqXChccyooPzpcZHsyLDN9XHMqLFxzKil7NDAsfX4="
+  },
+  {
+   "id": "WPAV-JS-003",
+   "name": "Runs decoded JavaScript",
+   "sev": "high",
+   "score": 70,
+   "auto": 0,
+   "t": [
+    "js",
+    "html",
+    "db",
+    "php"
+   ],
+   "p": "flxiKD86ZXZhbHxuZXdccytGdW5jdGlvbilccypcKFxzKig/OndpbmRvd1wufHNlbGZcLik/KD86YXRvYnx1bmVzY2FwZXxkZWNvZGVVUklDb21wb25lbnQpXHMqXCh+"
+  },
+  {
+   "id": "WPAV-JS-004",
+   "name": "Writes hidden HTML into the page",
+   "sev": "high",
+   "score": 60,
+   "auto": 0,
+   "t": [
+    "js",
+    "html",
+    "db",
+    "php"
+   ],
+   "p": "fmRvY3VtZW50XC53cml0ZVxzKlwoXHMqKD86dW5lc2NhcGV8ZGVjb2RlVVJJQ29tcG9uZW50fGF0b2IpXHMqXCh+aQ=="
+  },
+  {
+   "id": "WPAV-JS-005",
+   "name": "Invisible iframe",
+   "sev": "high",
+   "score": 60,
+   "auto": 0,
+   "t": [
+    "html",
+    "db",
+    "php"
+   ],
+   "p": "fjxpZnJhbWVcYig/IVtePl0qKD86Z29vZ2xldGFnbWFuYWdlclwuY29tfGRvdWJsZWNsaWNrXC5uZXR8eW91dHViZVwuY29tfHlvdXR1YmUtbm9jb29raWVcLmNvbXx2aW1lb1wuY29tKSlbXj5dezAsMzAwfT8oPzpcYndpZHRoXHMqPVxzKlsnXCJdP1swMV1bJ1wiXHM+XXxcYmhlaWdodFxzKj1ccypbJ1wiXT9bMDFdWydcIlxzPl18ZGlzcGxheVxzKjpccypub25lfHZpc2liaWxpdHlccyo6XHMqaGlkZGVuKX5p"
+  },
+  {
+   "id": "WPAV-JS-007",
+   "name": "Loads a script from a hidden address",
+   "sev": "high",
+   "score": 70,
+   "auto": 0,
+   "t": [
+    "js",
+    "html",
+    "db",
+    "php"
+   ],
+   "p": "fmNyZWF0ZUVsZW1lbnRccypcKFxzKlsnXCJdc2NyaXB0WydcIl1ccypcKVtcc1xTXXswLDMwMH0/XC5zcmNccyo9XHMqKD86d2luZG93XC4pPyg/OmF0b2J8U3RyaW5nXC5mcm9tQ2hhckNvZGV8dW5lc2NhcGV8ZGVjb2RlVVJJQ29tcG9uZW50KVxzKlwofmk="
+  },
+  {
+   "id": "WPAV-JS-009",
+   "name": "Redirects visitors coming from search engines",
+   "sev": "medium",
+   "score": 45,
+   "auto": 0,
+   "t": [
+    "js",
+    "html",
+    "db"
+   ],
+   "p": "fmRvY3VtZW50XC5yZWZlcnJlcltcc1xTXXswLDIwMH0/KD86Z29vZ2xlfGJpbmd8eWFob298eWFuZGV4KVtcc1xTXXswLDMwMH0/KD86d2luZG93fGRvY3VtZW50fHRvcHxzZWxmKVwubG9jYXRpb24oPzpcLmhyZWYpP1xzKj1+aQ=="
+  },
+  {
+   "id": "WPAV-DB-001",
+   "name": "Script tag containing obfuscated code",
+   "sev": "high",
+   "score": 70,
+   "auto": 0,
+   "t": [
+    "db",
+    "html"
+   ],
+   "p": "fjxzY3JpcHRcYltePl0qPltePF17MCwzMDB9Pyg/OlxiZXZhbFxzKlwofFN0cmluZ1wuZnJvbUNoYXJDb2RlfFxiYXRvYlxzKlwofGRvY3VtZW50XC53cml0ZVxzKlwoXHMqdW5lc2NhcGV8XFx4WzAtOWEtZl17Mn1cXHhbMC05YS1mXXsyfVxceFswLTlhLWZdezJ9KX5p"
+  },
+  {
+   "id": "WPAV-DB-002",
+   "name": "Script loaded from a raw IP address",
+   "sev": "medium",
+   "score": 45,
+   "auto": 0,
+   "t": [
+    "db",
+    "html"
+   ],
+   "p": "fjxzY3JpcHRcYltePl0qXGJzcmNccyo9XHMqWydcIl0/KD86aHR0cHM/Oik/Ly9cZHsxLDN9KD86XC5cZHsxLDN9KXszfX5p"
+  },
+  {
+   "id": "WPAV-HT-001",
+   "name": "Forces PHP code into every page (prepend/append)",
+   "sev": "high",
+   "score": 75,
+   "auto": 0,
+   "t": [
+    "htaccess"
+   ],
+   "p": "flxicGhwX3ZhbHVlXHMrYXV0b18oPzpwcmVwZW5kfGFwcGVuZClfZmlsZVxzKyg/IVsnXCJdP1teXHJcbidcIl0qKD86d29yZGZlbmNlLXdhZnx3b3JkZmVuY2V8bmluamFmaXJld2FsbHxtYWxjYXJlfHN1Y3VyaXxhaW9zfHdwLWZpcmV3YWxsfGJicXxzaGllbGRzZWN1cml0eXx3cGNlcmJlcikpfmk="
+  },
+  {
+   "id": "WPAV-HT-002",
+   "name": "Makes images or text files run as PHP",
+   "sev": "critical",
+   "score": 90,
+   "auto": 1,
+   "t": [
+    "htaccess"
+   ],
+   "p": "flxiKD86QWRkSGFuZGxlcnxBZGRUeXBlfFNldEhhbmRsZXIpXHMrKD86YXBwbGljYXRpb24veC1odHRwZC0oPzpwaHB8ZWEtcGhwKVtcdy4tXSp8cGhwXGQ/LXNjcmlwdHx4LWh0dHBkLXBocFtcdy4tXSopXHMrW15cclxuXSpcLig/OmpwZT9nfHBuZ3xnaWZ8aWNvfHR4dHxjc3N8anN8Ym1wfHdlYnB8c3ZnfGh0bWw/KVxifmk="
+  },
+  {
+   "id": "WPAV-HT-003",
+   "name": "Redirects visitors coming from search engines",
+   "sev": "high",
+   "score": 70,
+   "auto": 0,
+   "t": [
+    "htaccess"
+   ],
+   "p": "flJld3JpdGVDb25kXHMrJVx7SFRUUF9SRUZFUkVSXH1bXlxyXG5dKig/Omdvb2dsZXxiaW5nfHlhaG9vfHlhbmRleHxiYWlkdXxhb2x8YXNrKVteXHJcbl0qW1xyXG5dKyg/OlteXHJcbl0qW1xyXG5dKyl7MCw2fT9ccypSZXdyaXRlUnVsZVxzK1teXHJcbl0qaHR0cHM/Oi8vfmk="
+  },
+  {
+   "id": "WPAV-HT-004",
+   "name": "Redirects mobile visitors to another site",
+   "sev": "medium",
+   "score": 45,
+   "auto": 0,
+   "t": [
+    "htaccess"
+   ],
+   "p": "flJld3JpdGVDb25kXHMrJVx7SFRUUF9VU0VSX0FHRU5UXH1bXlxyXG5dKig/OmFuZHJvaWR8aXBob25lfG1vYmlsZXxpcGFkfGJsYWNrYmVycnkpW15cclxuXSpbXHJcbl0rKD86W15cclxuXSpbXHJcbl0rKXswLDZ9P1xzKlJld3JpdGVSdWxlXHMrW15cclxuXSpodHRwcz86Ly9+aQ=="
+  },
+  {
+   "id": "WPAV-HT-005",
+   "name": "Allows only specific PHP files to run (malware lock)",
+   "sev": "high",
+   "score": 75,
+   "auto": 1,
+   "t": [
+    "htaccess"
+   ],
+   "p": "fjxGaWxlc01hdGNoXHMrWydcIl0/XF5cKCg/Oltcdy4tXStcfCkrW1x3Li1dK1wpXCRbJ1wiXT9ccyo+XHMqKD86T3JkZXJccythbGxvd1xzKixccypkZW55XHMrQWxsb3dccytmcm9tXHMrYWxsfFJlcXVpcmVccythbGxccytncmFudGVkKX5p"
+  },
+  {
+   "id": "WPAV-HT-006",
+   "name": "Blocks all PHP files (malware lock)",
+   "sev": "high",
+   "score": 75,
+   "auto": 1,
+   "t": [
+    "htaccess"
+   ],
+   "p": "fjxGaWxlc01hdGNoXHMrWydcIl0oPzpcLlwoKD86cHlcfGV4ZVx8cGhwfHBocFx8cHlcfGV4ZSlcKVwkfFteJ1wiXHJcbl0qXHxzdXNwZWN0ZWRcKVwkKVsnXCJdXHMqPn5p"
+  },
+  {
+   "id": "WPAV-HT-007",
+   "name": "Sends error pages to an external site",
+   "sev": "medium",
+   "score": 35,
+   "auto": 0,
+   "t": [
+    "htaccess"
+   ],
+   "p": "fl5ccypFcnJvckRvY3VtZW50XHMrKD86NDA0fDQwM3w1MDApXHMraHR0cHM/Oi8vfmlt"
+  },
+  {
+   "id": "WPAV-INI-001",
+   "name": "Forces PHP code into every page (prepend/append)",
+   "sev": "high",
+   "score": 75,
+   "auto": 0,
+   "t": [
+    "ini"
+   ],
+   "p": "fl5ccyphdXRvXyg/OnByZXBlbmR8YXBwZW5kKV9maWxlXHMqPVxzKig/IVsnXCJdP1teXHJcbidcIl0qKD86d29yZGZlbmNlLXdhZnx3b3JkZmVuY2V8bmluamFmaXJld2FsbHxtYWxjYXJlfHN1Y3VyaXxhaW9zfHdwLWZpcmV3YWxsfGJicXxzaGllbGRzZWN1cml0eXx3cGNlcmJlcikpWydcIl0/XFN+aW0="
+  },
+  {
+   "id": "WPAV-INI-002",
+   "name": "Allows including remote code",
+   "sev": "high",
+   "score": 60,
+   "auto": 0,
+   "t": [
+    "ini",
+    "htaccess"
+   ],
+   "p": "flxiYWxsb3dfdXJsX2luY2x1ZGVccyo9P1xzKlsnXCJdPyg/Om9ufDF8dHJ1ZSlcYn5p"
+  },
+  {
+   "id": "WPAV-HTML-001",
+   "name": "Page with a password form (possible phishing)",
+   "sev": "medium",
+   "score": 40,
+   "auto": 0,
+   "t": [
+    "html"
+   ],
+   "p": "fjxpbnB1dFxiW14+XSpcYnR5cGVccyo9XHMqWydcIl0/cGFzc3dvcmR+aQ=="
+  },
+  {
+   "id": "WPAV-HTML-002",
+   "name": "Instant redirect to another site",
+   "sev": "low",
+   "score": 15,
+   "auto": 0,
+   "t": [
+    "html",
+    "db"
+   ],
+   "p": "fjxtZXRhXHMraHR0cC1lcXVpdlxzKj1ccypbJ1wiXT9yZWZyZXNoWydcIl0/W14+XSp1cmxccyo9XHMqWydcIl0/aHR0cHM/Oi8vfmk="
+  }
+ ]
+}
