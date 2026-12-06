@@ -398,6 +398,16 @@ p.wpav-state {
 	color: var(--wpav-navy);
 }
 
+.wpav-scan-notes {
+	margin: 0 0 12px 18px;
+	list-style: disc;
+	color: #8a5a00;
+}
+
+.wpav-scan-notes li {
+	margin: 2px 0;
+}
+
 .wpav-progress {
 	margin-top: 12px;
 }

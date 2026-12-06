@@ -52,6 +52,13 @@ $hard     = WPAV_Hardening::status();
 				}
 				?>
 			</p>
+			<?php if ( is_array( $last ) && ! empty( $last['notes'] ) ) : ?>
+				<ul class="wpav-scan-notes">
+					<?php foreach ( array_slice( (array) $last['notes'], 0, 5 ) as $wpav_note ) : ?>
+						<li><?php echo esc_html( $wpav_note ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
 			<p>
 				<button type="button" class="button button-primary button-hero wpav-scan-start" <?php disabled( ! $can_edit || $progress['running'] ); ?>><?php esc_html_e( 'Run full scan', 'wpav' ); ?></button>
 				<button type="button" class="button wpav-scan-cancel" <?php echo $progress['running'] ? '' : 'hidden'; ?> <?php disabled( ! $can_edit ); ?>><?php esc_html_e( 'Cancel', 'wpav' ); ?></button>

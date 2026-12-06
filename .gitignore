@@ -14,3 +14,7 @@ desktop.ini
 
 # Logs
 *.log
+
+# Local test-site credentials (never commit)
+tests/*.env
+tests/mail/

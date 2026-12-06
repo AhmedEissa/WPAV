@@ -366,6 +366,9 @@ class WPAV_DB_Scanner {
 	private static function record_malware_option( $name, $value, array $hits ) {
 		$known  = in_array( $name, self::MALWARE_OPTIONS, true );
 		$code   = $hits || preg_match( '/<\?php|eval\s*\(|base64_decode|gzinflate|str_rot13|create_function/i', (string) $value );
+		// Names only ever created by known malware (often base64-encoded, so the
+		// code check above cannot see inside) are removed as well.
+		$code   = $code || $known;
 		$result = WPAV_Scanner::record(
 			array(
 				'type'      => 'malware_option',

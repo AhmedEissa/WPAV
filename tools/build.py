@@ -137,6 +137,9 @@ def build_images():
     # E-mails: white background is fine (mail clients), 360 px wide max.
     email = art.copy().convert("RGB")
     email = fit(email, 360, 120)
+    # 128-colour palette: looks the same, a third of the size (it is embedded
+    # in every alert e-mail).
+    email = email.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
     email.save(os.path.join(out_dir, "logo-email.png"), optimize=True)
 
     # Shield: the left-most square-ish part of the artwork when the logo is wide.

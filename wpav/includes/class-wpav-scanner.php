@@ -852,6 +852,7 @@ class WPAV_Scanner {
 			$content = @file_get_contents( $abs ); // phpcs:ignore
 			if ( false === $content ) {
 				$c['skipped']++;
+				self::report_unreadable( $rel, $base, $ext, $area );
 				return null;
 			}
 		} else {
@@ -1367,6 +1368,39 @@ class WPAV_Scanner {
 	}
 
 	/**
+	 * A file that cannot be opened cannot be checked. PHP code, server
+	 * configuration files and anything in the uploads folder are reported so
+	 * the owner can have them looked at; every unreadable file is counted in
+	 * the scan notes.
+	 *
+	 * @param string $rel  Relative path.
+	 * @param string $base File name.
+	 * @param string $ext  Extension (lower case).
+	 * @param string $area Area from classify().
+	 */
+	private static function report_unreadable( $rel, $base, $ext, $area ) {
+		self::$state['unreadable'] = ( isset( self::$state['unreadable'] ) ? (int) self::$state['unreadable'] : 0 ) + 1;
+		$config = in_array( strtolower( $base ), array( '.htaccess', '.user.ini', 'php.ini' ), true );
+		if ( ! self::is_php_ext( $ext ) && ! $config && 'uploads' !== $area ) {
+			return;
+		}
+		self::record(
+			array(
+				'type'     => 'suspicious_file',
+				'severity' => 'medium',
+				'path'     => $rel,
+				'title'    => __( 'File could not be read, so it was not checked', 'wpav' ),
+				'details'  => array(
+					'area'       => $area,
+					'unreadable' => true,
+					'reason'     => __( 'WPAV could not open this file. Either its file permissions block the web server, or another security program on the server has locked it (some antivirus programs lock files they consider dangerous).', 'wpav' ),
+					'advice'     => __( 'Ask your hosting company to check this file. If you do not recognise it, have it deleted.', 'wpav' ),
+				),
+			)
+		);
+	}
+
+	/**
 	 * WPAV's own files must match the shipped manifest.
 	 *
 	 * @param string $abs Path.
@@ -1387,11 +1421,20 @@ class WPAV_Scanner {
 			return;
 		}
 		$content = (string) @file_get_contents( $abs ); // phpcs:ignore
-		$hash    = hash( 'sha256', str_replace( "\r\n", "\n", $content ) );
-		if ( isset( $manifest[ $sub ] ) && hash_equals( $manifest[ $sub ], $hash ) ) {
-			return;
+		$ext     = strtolower( pathinfo( $sub, PATHINFO_EXTENSION ) );
+		if ( isset( $manifest[ $sub ] ) ) {
+			if ( hash_equals( $manifest[ $sub ], hash( 'sha256', $content ) ) ) {
+				return;
+			}
+			// The manifest stores text files with LF line endings (tools/build.py);
+			// a CRLF checkout of the same file is not a modification. Binary files
+			// (PNG headers contain CRLF bytes) are compared byte for byte.
+			$text = array( 'php', 'js', 'css', 'json', 'txt', 'md', 'svg', 'pot' );
+			if ( in_array( $ext, $text, true ) && false !== strpos( $content, "\r\n" )
+				&& hash_equals( $manifest[ $sub ], hash( 'sha256', str_replace( "\r\n", "\n", $content ) ) ) ) {
+				return;
+			}
 		}
-		$ext = strtolower( pathinfo( $sub, PATHINFO_EXTENSION ) );
 		if ( ! isset( $manifest[ $sub ] ) && ! self::is_php_ext( $ext ) && 'languages' === strtok( $sub, '/' ) ) {
 			return; // Translation files added by the site owner.
 		}
@@ -1673,6 +1716,10 @@ class WPAV_Scanner {
 			$resolved = 0;
 		}
 
+		if ( ! empty( $s['unreadable'] ) ) {
+			/* translators: %d: number of files */
+			$s['notes'][] = sprintf( _n( '%d file could not be read and was not checked (file permissions, or another security program locked it).', '%d files could not be read and were not checked (file permissions, or another security program locked them).', (int) $s['unreadable'], 'wpav' ), (int) $s['unreadable'] );
+		}
 		$counts  = WPAV_Findings::open_counts();
 		$summary = array(
 			'id'          => (int) $s['id'],
