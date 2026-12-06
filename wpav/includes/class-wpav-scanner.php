@@ -1742,6 +1742,77 @@ class WPAV_Scanner {
 	}
 
 	/**
+	 * Files that were running when a guard blocked an attack are likely the
+	 * backdoor. Those in places where code does not belong (uploads, unknown
+	 * files in core folders or the root, must-use plugins) or that look
+	 * malicious become findings and get a Claude analysis.
+	 *
+	 * @param string[] $files  Relative paths (from the call stack / request).
+	 * @param string   $reason What was blocked.
+	 * @return int Files flagged.
+	 */
+	public static function flag_suspects( array $files, $reason ) {
+		$sums  = WPAV_Integrity::core_checksums( false );
+		$known = get_option( self::COMPONENTS, array() );
+		$comp  = array( 'plugins' => array() );
+		foreach ( isset( $known['plugins'] ) ? (array) $known['plugins'] : array() as $slug => $version ) {
+			$comp['plugins'][ $slug ] = array(
+				'version'  => $version,
+				'verified' => false,
+			);
+		}
+		$flagged = 0;
+		foreach ( array_slice( array_unique( array_filter( array_map( 'strval', $files ) ) ), 0, 12 ) as $rel ) {
+			$abs = WPAV_Utils::abs_path( $rel );
+			$rel = WPAV_Utils::rel_path( $abs );
+			if ( ! is_file( $abs ) || 0 === strpos( wp_normalize_path( $abs ), wp_normalize_path( WPAV_DIR ) ) ) {
+				continue;
+			}
+			if ( is_array( $sums ) && isset( $sums[ $rel ] ) ) {
+				continue; // Listed WordPress core file: verified by the scan itself.
+			}
+			$check = self::quick_check( $rel );
+			if ( ! $check ) {
+				continue;
+			}
+			$cls       = self::classify( $rel, $comp );
+			$odd_place = ! in_array( $cls['area'], array( 'plugin', 'theme' ), true );
+			if ( ! $odd_place && $check['score'] < 60 ) {
+				continue;
+			}
+			$auto = false;
+			foreach ( $check['hits'] as $hit ) {
+				$auto = $auto || ( ! empty( $hit['auto'] ) && 'critical' === $hit['sev'] );
+			}
+			self::record(
+				array(
+					'type'      => 'backdoor_origin',
+					'severity'  => $check['score'] >= 60 || 'uploads' === $cls['area'] ? 'critical' : 'high',
+					'path'      => $rel,
+					'file_hash' => $check['sha256'],
+					/* translators: %s: file */
+					'title'     => sprintf( __( 'Code in %s took part in a blocked attack', 'wpav' ), $rel ),
+					'details'   => array(
+						'area'       => $cls['area'],
+						'component'  => $cls['component'],
+						'blocked'    => $reason,
+						'score'      => $check['score'],
+						'signatures' => $check['hits'],
+						'reasons'    => array_slice( $check['analysis']['reasons'], 0, 12 ),
+						'auto'       => $auto,
+					),
+					'ai'        => true,
+				)
+			);
+			$flagged++;
+		}
+		if ( $flagged && ! wp_next_scheduled( 'wpav_respond' ) ) {
+			wp_schedule_single_event( time() + 30, 'wpav_respond' ); // Analyse and fix them soon, not at the next scan.
+		}
+		return $flagged;
+	}
+
+	/**
 	 * Detects plugins hidden from the Plugins screen by the all_plugins filter.
 	 * Runs in wp-admin (where such filters are registered).
 	 */

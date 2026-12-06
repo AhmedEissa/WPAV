@@ -143,7 +143,7 @@ class WPAV_AI {
 			return new WP_Error( 'wpav_ai_key_format', __( 'This does not look like an Anthropic API key. Keys start with "sk-ant-". Copy it again from the Claude Console (API keys).', 'wpav' ) );
 		}
 		$stored = WPAV_Utils::encrypt( $key );
-		WPAV_Option_Guard::allow_internal_change();
+		WPAV_Option_Guard::allow_internal_change( self::KEY_OPTION );
 		if ( false === get_option( self::KEY_OPTION, false ) ) {
 			add_option( self::KEY_OPTION, $stored, '', 'no' );
 		} else {
@@ -159,7 +159,7 @@ class WPAV_AI {
 	 * Removes the stored key.
 	 */
 	public static function delete_key() {
-		WPAV_Option_Guard::allow_internal_change();
+		WPAV_Option_Guard::allow_internal_change( self::KEY_OPTION );
 		delete_option( self::KEY_OPTION );
 		delete_option( self::STATUS_OPTION );
 		WPAV_Logger::log( 'ai_key_removed', __( 'The Anthropic API key was removed.', 'wpav' ), 'low' );
@@ -177,7 +177,7 @@ class WPAV_AI {
 		}
 		$plain = self::get_key();
 		if ( '' !== $plain ) {
-			WPAV_Option_Guard::allow_internal_change();
+			WPAV_Option_Guard::allow_internal_change( self::KEY_OPTION );
 			update_option( self::KEY_OPTION, WPAV_Utils::encrypt( $plain, $new_crypto_key ), false );
 		}
 	}
