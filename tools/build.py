@@ -142,7 +142,12 @@ def build_images():
     # Shield: the left-most square-ish part of the artwork when the logo is wide.
     aw, ah = art.size
     if aw > ah * 1.4:
-        shield = art.crop((0, 0, ah, ah))
+        # The shield ends at about 42 % of the width, before the "WordPress" text.
+        cut = int(aw * 0.425)
+        part = art.crop((0, 0, cut, ah))
+        side = max(cut, ah)
+        shield = Image.new("RGBA", (side, side), (255, 255, 255, 255))
+        shield.paste(part, ((side - cut) // 2, (side - ah) // 2))
     else:
         shield = art
     shield = make_transparent(shield)

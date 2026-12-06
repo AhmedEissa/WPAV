@@ -348,8 +348,10 @@ class WPAV_Remediation {
 		if ( ! in_array( $f['status'], array( 'quarantined', 'restored', 'cleaned' ), true ) ) {
 			return new WP_Error( 'wpav_undo', __( 'There is nothing to undo.', 'wpav' ) );
 		}
+		$q     = $qid ? WPAV_Quarantine::get( $qid ) : null;
+		$is_db = $q && 'db' === $q['kind'];
 		if ( $qid ) {
-			$res = WPAV_Quarantine::restore( $qid, 'quarantined' !== $f['status'] );
+			$res = $is_db ? WPAV_DB_Scanner::restore_record( $qid ) : WPAV_Quarantine::restore( $qid, 'quarantined' !== $f['status'] );
 			if ( is_wp_error( $res ) ) {
 				return $res;
 			}
@@ -367,7 +369,7 @@ class WPAV_Remediation {
 			)
 		);
 		WPAV_Logger::log( $by_wpav ? 'auto_revert' : 'undo', sprintf( /* translators: %s: path */ __( 'Undid the action on %s', 'wpav' ), $f['path'] ), $by_wpav ? 'high' : 'low', array( 'finding' => (int) $f['id'] ) );
-		return array( 'message' => __( 'The previous file was put back.', 'wpav' ) );
+		return array( 'message' => $is_db ? __( 'The previous database content was put back.', 'wpav' ) : __( 'The previous file was put back.', 'wpav' ) );
 	}
 
 	/* ------------------------------------------------------------------
