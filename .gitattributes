@@ -1,0 +1,8 @@
+# WordPress plugins use LF line endings.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.zip binary

@@ -1,0 +1,16 @@
+# Build output (plugin ZIPs)
+/dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs
+*.log
