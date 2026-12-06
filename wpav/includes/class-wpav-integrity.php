@@ -282,13 +282,12 @@ class WPAV_Integrity {
 	 * @return string|WP_Error
 	 */
 	public static function original_content( $area, $component, $version, $sub, $expected ) {
+		// Cached as compressed bytes; entries in the older format (base64 inside
+		// JSON) read as missing, so the file is downloaded again once.
 		$cache_key = 'orig_' . md5( $area . '|' . $component . '|' . $version . '|' . $sub );
-		$cached    = WPAV_Cache::get( $cache_key );
-		if ( is_array( $cached ) && isset( $cached['b64'] ) ) {
-			$content = base64_decode( $cached['b64'] );
-			if ( self::hash_matches( $content, $expected ) ) {
-				return $content;
-			}
+		$content   = WPAV_Cache::get_raw( $cache_key );
+		if ( null !== $content && self::hash_matches( $content, $expected ) ) {
+			return $content;
 		}
 
 		$urls = array();
@@ -304,7 +303,7 @@ class WPAV_Integrity {
 		} elseif ( 'theme' === $area ) {
 			$content = self::original_from_theme_zip( $component, $version, $sub, $expected );
 			if ( ! is_wp_error( $content ) ) {
-				WPAV_Cache::set( $cache_key, array( 'b64' => base64_encode( $content ) ), DAY_IN_SECONDS );
+				WPAV_Cache::set_raw( $cache_key, $content, DAY_IN_SECONDS );
 			}
 			return $content;
 		}
@@ -316,7 +315,7 @@ class WPAV_Integrity {
 			}
 			$body = wp_remote_retrieve_body( $resp );
 			if ( self::hash_matches( $body, $expected ) ) {
-				WPAV_Cache::set( $cache_key, array( 'b64' => base64_encode( $body ) ), DAY_IN_SECONDS );
+				WPAV_Cache::set_raw( $cache_key, $body, DAY_IN_SECONDS );
 				return $body;
 			}
 		}
