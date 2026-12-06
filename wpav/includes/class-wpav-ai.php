@@ -544,8 +544,14 @@ class WPAV_AI {
 				'message' => __( 'No API key saved yet.', 'wpav' ),
 			);
 		} else {
-			$resp = wp_remote_get(
-				self::MODELS_URL . rawurlencode( $model ),
+			/**
+			 * Filters the Models API base URL (used by tests to point at a local mock).
+			 *
+			 * @param string $url Base URL, ending in a slash.
+			 */
+			$models = trailingslashit( (string) apply_filters( 'wpav_ai_models_endpoint', self::MODELS_URL ) );
+			$resp   = wp_remote_get(
+				$models . rawurlencode( $model ),
 				array(
 					'timeout' => 20,
 					'headers' => self::headers( false ),

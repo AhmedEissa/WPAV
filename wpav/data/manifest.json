@@ -25,7 +25,7 @@
   "assets/js/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
   "data/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
   "data/signatures.json": "fd9e7f0b8efbc471581ae49ae283fb467c17860247d7ed63b693812da938bbcc",
-  "includes/class-wpav-ai.php": "d523f7a026ee9fa188c7dc94d2c6391dd6bb21af1bda506e3e290b28bd179391",
+  "includes/class-wpav-ai.php": "d3341414a24dc2e7a9a83c6e55b3a3b31721f9a9691a603d2d27dda89ae24102",
   "includes/class-wpav-cache.php": "61b6f9fb444f31250b386ff09d20942add20a6f1bce940e41115681409115206",
   "includes/class-wpav-code-analyzer.php": "3ad9dfc01dfce7b4a7e04fcf7165ca37bfaf9d4c14aeb2a8d52077a4e2671b47",
   "includes/class-wpav-cron.php": "cc81870d7eaa2c6856e4f863d4853353ac23eb56bfc84a3f213fb3c73258b19d",
