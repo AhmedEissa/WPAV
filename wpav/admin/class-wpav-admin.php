@@ -178,9 +178,17 @@ class WPAV_Admin {
 		$base   = $screen ? $screen->base : '';
 		$ours   = self::is_wpav_page();
 
+		$first_done = (bool) get_option( WPAV_Scanner::LAST );
+		if ( $first_done && WPAV_AI::has_key() && get_transient( 'wpav_activated_notice' ) ) {
+			delete_transient( 'wpav_activated_notice' ); // Nothing left to announce.
+		}
 		if ( get_transient( 'wpav_activated_notice' ) && ( $ours || 'plugins' === $base || 'dashboard' === $base ) ) {
 			echo '<div class="notice notice-success is-dismissible wpav-notice" data-wpav-dismiss="activated"><p><strong>' . esc_html__( 'WPAV is protecting your site.', 'wpav' ) . '</strong> ';
-			esc_html_e( 'The first full scan starts in the background within a few minutes; you will get an e-mail with the result.', 'wpav' );
+			if ( $first_done ) {
+				echo esc_html__( 'The first full scan has finished.', 'wpav' ) . ' <a href="' . esc_url( WPAV_Utils::admin_url() ) . '">' . esc_html__( 'See the results', 'wpav' ) . '</a>.';
+			} else {
+				esc_html_e( 'The first full scan starts in the background within a few minutes; you will get an e-mail with the result.', 'wpav' );
+			}
 			if ( ! WPAV_AI::has_key() ) {
 				echo ' <a href="' . esc_url( WPAV_Utils::admin_url( 'settings', array( 'tab' => 'ai' ) ) ) . '">' . esc_html__( 'Add your Anthropic API key to turn on Claude analysis.', 'wpav' ) . '</a>';
 			}

@@ -288,6 +288,14 @@ class WPAV_Notifier {
 		foreach ( $actions as $a ) {
 			$fixed += in_array( (int) $a['id'], $undone, true ) ? 0 : 1;
 		}
+		// Serious issues from earlier scans: counted under "Still open" but not listed in this e-mail.
+		$older = (int) $open['critical'] + (int) $open['high'];
+		foreach ( $new as $f ) {
+			if ( 'open' === $f['status'] && in_array( $f['severity'], array( 'critical', 'high' ), true ) ) {
+				$older--;
+			}
+		}
+		$older = max( 0, $older );
 		if ( $worst_open ) {
 			$severity = $worst_open;
 			$title    = __( 'Security issues on your website need attention', 'wpav' );
@@ -295,11 +303,20 @@ class WPAV_Notifier {
 				/* translators: %d: number of fixes */
 				? sprintf( _n( 'The latest security scan found new problems. WPAV fixed %d of them automatically; the others below need a decision from you or your web developer.', 'The latest security scan found new problems. WPAV fixed %d of them automatically; the others below need a decision from you or your web developer.', $fixed, 'wpav' ), $fixed )
 				: __( 'The latest security scan found new problems that need a decision from you or your web developer.', 'wpav' );
+			if ( $older ) {
+				/* translators: %d: number of issues */
+				$intro .= ' ' . sprintf( _n( '%d serious issue from an earlier scan is also still open (see WPAV → Findings).', '%d serious issues from earlier scans are also still open (see WPAV → Findings).', $older, 'wpav' ), $older );
+			}
 		} elseif ( $fixed ) {
 			$severity = 'medium';
 			$title    = __( 'Threats found and fixed automatically', 'wpav' );
 			/* translators: %d: number of fixes */
-			$intro    = sprintf( _n( 'The latest security scan found threats on your website and WPAV fixed them automatically (%d change). The details are below; nothing else is needed from you unless you see something you did not expect.', 'The latest security scan found threats on your website and WPAV fixed them automatically (%d changes). The details are below; nothing else is needed from you unless you see something you did not expect.', $fixed, 'wpav' ), $fixed );
+			$intro = sprintf( _n( 'The latest security scan found threats on your website and WPAV fixed them automatically (%d change). The details are below.', 'The latest security scan found threats on your website and WPAV fixed them automatically (%d changes). The details are below.', $fixed, 'wpav' ), $fixed );
+			// Serious issues from earlier scans may still be waiting for a decision.
+			$intro .= ' ' . ( $older
+				/* translators: %d: number of issues */
+				? sprintf( _n( '%d serious issue from an earlier scan is still open and needs a decision in WPAV → Findings.', '%d serious issues from earlier scans are still open and need a decision in WPAV → Findings.', $older, 'wpav' ), $older )
+				: __( 'Nothing else is needed from you unless you see something you did not expect.', 'wpav' ) );
 		} elseif ( $initial && ! $open['total'] ) {
 			$severity = 'ok';
 			$title    = __( 'First scan complete: no threats found', 'wpav' );
@@ -370,7 +387,7 @@ class WPAV_Notifier {
 				'facts'    => $facts,
 				'tables'   => $tables,
 				'advice'   => $advice,
-				'button'   => array( __( 'Open WPAV', 'wpav' ), WPAV_Utils::admin_url( $still ? 'findings' : '' ) ),
+				'button'   => array( __( 'Open WPAV', 'wpav' ), WPAV_Utils::admin_url( $still || $open['critical'] || $open['high'] ? 'findings' : '' ) ),
 			)
 		);
 		return self::send( self::subject( $title, $severity ), $html );
@@ -759,16 +776,38 @@ class WPAV_Notifier {
 	 * @return string
 	 */
 	public static function action_label( $action ) {
+		$action = (string) $action;
+		// Stored results carry an "auto_" prefix when WPAV acted on its own.
+		$base   = 0 === strpos( $action, 'auto_' ) ? substr( $action, 5 ) : $action;
 		$labels = array(
-			'quarantine' => __( 'Quarantined', 'wpav' ),
-			'restore'    => __( 'Restored original', 'wpav' ),
-			'clean'      => __( 'Removed injected code', 'wpav' ),
-			'fix_option' => __( 'Setting repaired', 'wpav' ),
+			'quarantine'      => __( 'Quarantined', 'wpav' ),
+			'quarantined'     => __( 'Quarantined', 'wpav' ),
+			'restore'         => __( 'Restored original', 'wpav' ),
+			'restored'        => __( 'Restored original', 'wpav' ),
+			'clean'           => __( 'Removed injected code', 'wpav' ),
+			'cleaned'         => __( 'Removed injected code', 'wpav' ),
+			'fix_option'      => __( 'Setting repaired', 'wpav' ),
+			'fixed'           => __( 'Setting repaired', 'wpav' ),
+			'removed'         => __( 'Removed (a backup is in the quarantine)', 'wpav' ),
+			'reverted'        => __( 'Fix undone because the site stopped working', 'wpav' ),
+			'undone'          => __( 'Fix undone', 'wpav' ),
+			'deleted'         => __( 'Account deleted (a copy is in the quarantine)', 'wpav' ),
+			'blocked'         => __( 'Account locked', 'wpav' ),
+			'approved'        => __( 'Account approved', 'wpav' ),
+			'accepted'        => __( 'Accepted as normal', 'wpav' ),
+			'ignored'         => __( 'Ignored', 'wpav' ),
+			'gone'            => __( 'Already gone', 'wpav' ),
+			'rights_restored' => __( 'Account rights given back', 'wpav' ),
+			'user_restored'   => __( 'Account restored from the quarantine', 'wpav' ),
+			'ai_clean'        => __( 'Closed: Claude found it harmless', 'wpav' ),
 		);
-		if ( 0 === strpos( $action, 'user_' ) ) {
+		if ( isset( $labels[ $base ] ) ) {
+			return $labels[ $base ];
+		}
+		if ( 0 === strpos( $base, 'user_' ) ) {
 			return __( 'Account stopped', 'wpav' );
 		}
-		return isset( $labels[ $action ] ) ? $labels[ $action ] : $action;
+		return $action;
 	}
 
 	/**

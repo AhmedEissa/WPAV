@@ -1074,7 +1074,9 @@ class WPAV_User_Guard {
 			return; // The owner decided to keep it.
 		}
 
-		$done = self::execute( $uid, $action, $fid, $title );
+		// Collect the account details for the e-mail first: a deleted account has none.
+		$facts = self::user_facts( $uid, isset( $p['origin'] ) ? $p['origin'] : null );
+		$done  = self::execute( $uid, $action, $fid, $title );
 		if ( $fid ) {
 			WPAV_Findings::update(
 				$fid,
@@ -1112,7 +1114,6 @@ class WPAV_User_Guard {
 		$is_new  = $res && in_array( $res['state'], array( 'new', 'reopened', 'reappeared', 'reinfected' ), true );
 		$runtime = (bool) array_intersect( $events, array( 'login', 'session', 'register', 'escalation', 'backdoor' ) );
 		if ( $is_new || $runtime || 'open' !== $done['status'] ) {
-			$facts = self::user_facts( $uid, isset( $p['origin'] ) ? $p['origin'] : null );
 			$facts[ __( 'Detected', 'wpav' ) ]     = self::events_text( $events );
 			$facts[ __( 'Action taken', 'wpav' ) ] = $labels[ $done['status'] ];
 			WPAV_Notifier::alert(
@@ -1712,6 +1713,9 @@ class WPAV_User_Guard {
 			}
 		}
 
+		// Accounts deleted or locked above are gone from the list now; checking
+		// the old list would report them as "hidden".
+		$priv = self::privileged_ids();
 		self::check_hidden( $priv );
 
 		// Application passwords of privileged accounts.

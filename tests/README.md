@@ -15,8 +15,11 @@ Never run them against a live site.
    and `WP_ADMIN_EMAIL`.
 3. `php tests/cli/install-site.php`, then copy `wpav/` to
    `wp-content/plugins/wpav` and run `php tests/cli/activate.php`.
-4. Optional: a must-use plugin that writes e-mails to `tests/mail/`
-   (git-ignored) instead of sending them.
+4. Optional, to check the alert e-mails: copy `tests/mock/wpav-test-mail.php`
+   to the site's `wp-content/mu-plugins/` and add
+   `define( 'WPAV_TEST_MAIL_DIR', '<this repository>/tests/mail' );` to its
+   `wp-config.php`. E-mails are then written to `tests/mail/` (git-ignored)
+   instead of being sent, and `users.php` also checks their content.
 
 Use XAMPP's `php.exe` and run the scripts from `tests/cli`.
 
