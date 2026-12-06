@@ -33,7 +33,7 @@
   "includes/class-wpav-diff.php": "fa3ab7e65f385e38a23993a2a447c192f11f921b9e1393fd99fb7f72a5fcdaa6",
   "includes/class-wpav-findings.php": "25b252dd008c005ac7ab94586619bfa14f489f08576dfd7a29e6ef22e835f4a1",
   "includes/class-wpav-hardening.php": "589dcc594e79fee4345c576ca47f93d1c1b5c58033b2231d12af30442e886669",
-  "includes/class-wpav-health.php": "395ed54ed36337cf93006969ca7cfc68977338518a9e652ec3cfbf3435292cf2",
+  "includes/class-wpav-health.php": "520df338326067651b238303b6a4dbfc42ee5436e148069097011740d9941895",
   "includes/class-wpav-install.php": "6e0731810f84168953566fab4978221b280230e4c534ef573353e722449e43cf",
   "includes/class-wpav-integrity.php": "767cab3e972161e1b279f46187415814c2c0d079f4c56baa36b9fd7b5ac59ce8",
   "includes/class-wpav-logger.php": "3b7636c120e61ff071e03b79259026b80fc5dd32e706145a42c1408dfa3e8b1c",

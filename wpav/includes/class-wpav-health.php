@@ -111,7 +111,7 @@ class WPAV_Health {
 					min( $w[1], $w[0] * $open[ $sev ] ),
 					/* translators: 1: count, 2: severity */
 					sprintf( _n( '%1$d open %2$s issue', '%1$d open %2$s issues', $open[ $sev ], 'wpav' ), $open[ $sev ], strtolower( WPAV_Notifier::severity_label( $sev ) ) ),
-					__( 'Review it under WPAV → Findings.', 'wpav' ),
+					_n( 'Review it under WPAV → Findings.', 'Review them under WPAV → Findings.', $open[ $sev ], 'wpav' ),
 					WPAV_Utils::admin_url( 'findings', array( 'severity' => $sev ) )
 				);
 			}
