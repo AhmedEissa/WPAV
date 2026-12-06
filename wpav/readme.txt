@@ -60,6 +60,12 @@ WPAV connects to these services:
 * **WordPress.org API (api.wordpress.org, downloads.wordpress.org):** on each scan the WordPress version and the slugs and versions of installed plugins and themes are sent to download official checksums and, when a file must be restored, the original files. [WordPress.org privacy policy](https://wordpress.org/about/privacy/).
 * **Anthropic Claude API (api.anthropic.com):** only if the site owner adds an Anthropic API key. For each file WPAV flags as suspicious, the file content (or only its changes compared with the official original), its path relative to the WordPress folder and WPAV's findings are sent. Passwords and keys inside the code are replaced with "[redacted by WPAV]" first. If the plain-language report summary is enabled, report counts, issue types and file paths are sent. No posts, pages, comments, user names, e-mail or IP addresses are sent. [Anthropic Commercial Terms](https://www.anthropic.com/legal/commercial-terms), [Anthropic Privacy Policy](https://www.anthropic.com/legal/privacy).
 
+== Copyright ==
+
+[©Copyright 2026, AppOne Microservices UK Limited.](https://app-one.co.uk)
+
+WPAV is free software, released under the GNU General Public License version 2 or later.
+
 == Changelog ==
 
 = 1.0.0 =

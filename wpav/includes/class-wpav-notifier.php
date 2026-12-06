@@ -942,6 +942,7 @@ class WPAV_Notifier {
 		/* translators: %s: site address */
 		$h .= esc_html( sprintf( __( 'Sent by the WPAV security plugin on %s.', 'wpav' ), home_url( '/' ) ) ) . ' ';
 		$h .= '<a href="' . esc_url( WPAV_Utils::admin_url( 'settings', array( 'tab' => 'notifications' ) ) ) . '" style="color:#2271b1;">' . esc_html__( 'Choose which e-mails you get', 'wpav' ) . '</a>';
+		$h .= '<br>' . WPAV_Utils::copyright_link( 'color:#646970;' );
 		$h .= '</td></tr></table></td></tr></table></body></html>';
 		return $h;
 	}

@@ -43,6 +43,19 @@ class WPAV_Admin {
 		add_action( 'admin_post_wpav_save_settings', array( __CLASS__, 'save_settings' ) );
 		add_action( 'admin_post_wpav_export', array( __CLASS__, 'export' ) );
 		add_filter( 'plugin_action_links_' . WPAV_BASENAME, array( __CLASS__, 'action_links' ) );
+		add_filter( 'admin_footer_text', array( __CLASS__, 'footer_text' ) );
+		add_action( 'wp_dashboard_setup', array( 'WPAV_Dashboard_Widget', 'register' ) );
+		add_action( 'admin_enqueue_scripts', array( 'WPAV_Dashboard_Widget', 'assets' ) );
+	}
+
+	/**
+	 * The publisher's copyright notice in the footer of the WPAV screens.
+	 *
+	 * @param string $text WordPress's footer text.
+	 * @return string
+	 */
+	public static function footer_text( $text ) {
+		return self::is_wpav_page() ? '<span id="footer-thankyou">' . WPAV_Utils::copyright_link() . '</span>' : $text;
 	}
 
 	/* ------------------------------------------------------------------

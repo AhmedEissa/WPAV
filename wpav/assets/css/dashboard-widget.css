@@ -1,0 +1,134 @@
+/* WPAV card on the WordPress Dashboard. */
+
+#dashboard-widgets .wpav-dw h3 {
+	margin: 14px 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.wpav-dw-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.wpav-dw-head p {
+	margin: 0;
+	color: #50575e;
+}
+
+.wpav-dw .wpav-dw-score,
+.wpav-dw .wpav-dw-score:hover,
+.wpav-dw .wpav-dw-score:focus {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 72px;
+	padding: 6px 10px;
+	border-radius: 8px;
+	background: #646970;
+	color: #fff;
+	text-decoration: none;
+	line-height: 1.15;
+}
+
+.wpav-dw-score strong {
+	font-size: 24px;
+	font-weight: 700;
+}
+
+.wpav-dw-score span {
+	margin-top: 2px;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	white-space: nowrap;
+}
+
+.wpav-dw .wpav-dw-grade-excellent { background: #008a20; }
+.wpav-dw .wpav-dw-grade-good { background: #1565d8; }
+.wpav-dw .wpav-dw-grade-fair { background: #b26200; }
+.wpav-dw .wpav-dw-grade-poor { background: #d63638; }
+
+.wpav-dw-tiles {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 6px;
+}
+
+.wpav-dw .wpav-dw-tile {
+	display: block;
+	padding: 6px 4px;
+	border-radius: 6px;
+	text-align: center;
+	text-decoration: none;
+	line-height: 1.25;
+}
+
+.wpav-dw .wpav-dw-tile:hover,
+.wpav-dw .wpav-dw-tile:focus {
+	box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.wpav-dw-tile strong {
+	display: block;
+	font-size: 18px;
+}
+
+.wpav-dw-tile span {
+	font-size: 11px;
+}
+
+.wpav-dw .wpav-dw-critical,
+.wpav-dw .wpav-dw-critical:hover,
+.wpav-dw .wpav-dw-critical:focus { background: #d63638; color: #fff; }
+
+.wpav-dw .wpav-dw-high,
+.wpav-dw .wpav-dw-high:hover,
+.wpav-dw .wpav-dw-high:focus { background: #f8d7d7; color: #8a1f11; }
+
+.wpav-dw .wpav-dw-medium,
+.wpav-dw .wpav-dw-medium:hover,
+.wpav-dw .wpav-dw-medium:focus { background: #fcf6e5; color: #7a5600; }
+
+.wpav-dw .wpav-dw-low,
+.wpav-dw .wpav-dw-low:hover,
+.wpav-dw .wpav-dw-low:focus { background: #e8f0fd; color: #0b4aa2; }
+
+.wpav-dw .wpav-dw-zero,
+.wpav-dw .wpav-dw-zero:hover,
+.wpav-dw .wpav-dw-zero:focus { background: #f6f7f7; color: #8c8f94; }
+
+.wpav-dw-todo {
+	margin: 0;
+}
+
+.wpav-dw-todo li {
+	position: relative;
+	margin: 0 0 4px;
+	padding-left: 24px;
+}
+
+.wpav-dw-todo .dashicons {
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: #dba617;
+}
+
+.wpav-dw-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.wpav-dw-foot p {
+	margin: 0;
+	color: #646970;
+}

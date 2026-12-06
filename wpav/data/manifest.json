@@ -1,7 +1,8 @@
 {
  "files": {
-  "admin/class-wpav-admin.php": "162dacdce523ec796ed33da1b5e07559d799015959716bbc859b82d3098742dd",
+  "admin/class-wpav-admin.php": "f1de78d59819e604878fe3f3028681e24921360610b5fffaa609085fe765a72e",
   "admin/class-wpav-ajax.php": "989f2d9daa472eb78726420ed3539f7e488751ef19a0a29a83696795ad088844",
+  "admin/class-wpav-dashboard-widget.php": "7de48fe074e110f525ef65c420241a9c8a32074c0cc8e4bbad5007c6c975b38a",
   "admin/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
   "admin/views/dashboard.php": "6a8d4c69eb66193e551e7adfcceef5ad044f45431fdec17c6ebb5682a208563e",
   "admin/views/finding-detail.php": "b401ff4d25b41179585db4fdde16c245754b0e9bf6987b4e52714f7b517a5e84",
@@ -14,6 +15,7 @@
   "admin/views/tools.php": "718e0e786a138f4c3b2d28d4b34f5a9d10ae5034eff2dba818bc523f9400550d",
   "admin/views/users.php": "f5be1248588cf1834d3bc8205ccb6b35d1c374b95af92277e6b4c2f2e2a513cc",
   "assets/css/admin.css": "473c1c1d38343b1b5a380c13a8aae5cde65b34dcacdf772db7149621dd81733f",
+  "assets/css/dashboard-widget.css": "f3780ff633b7d430a55c13f0281d904f4eb3a4d11b2d52992df3765fc6d7b62a",
   "assets/css/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
   "assets/images/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
   "assets/images/logo-email.png": "e1336833393c06cdb0693358372505305100db6c706b0d05f2694fa95008c3bc",
@@ -38,7 +40,7 @@
   "includes/class-wpav-integrity.php": "767cab3e972161e1b279f46187415814c2c0d079f4c56baa36b9fd7b5ac59ce8",
   "includes/class-wpav-logger.php": "3b7636c120e61ff071e03b79259026b80fc5dd32e706145a42c1408dfa3e8b1c",
   "includes/class-wpav-login-guard.php": "cc0aae1dcb484f4c2c11496b278bd1c9ecf99406932dac156e61e54f4879a844",
-  "includes/class-wpav-notifier.php": "b46fb70c1758ebfa42ce52f07e9174262b3dfb658250354bff817d7cc238a43c",
+  "includes/class-wpav-notifier.php": "5330bfb4615e26dc3a753cb7724809b56e2ca7e8fdb017bbc82719e730ab1cf1",
   "includes/class-wpav-option-guard.php": "6fc7ee4c161bea971941d185c8f99f43e3ff3b2bfad8089a8035bd4d44a2ce7c",
   "includes/class-wpav-plugin.php": "51c0bcb7b67d1b4c45953da3b0136b40460ed4b4f0e70d1fac56573f22d9d82d",
   "includes/class-wpav-quarantine.php": "185dadff94b9bec69a908b2d6a515a533d0b7c3673b342ac45cd3953e82ffeec",
@@ -48,13 +50,13 @@
   "includes/class-wpav-signatures.php": "332f829ad6139f98e5037118ed0bb89bb4054aff56a59fc1dc83f96dbb87c4ff",
   "includes/class-wpav-tools.php": "1d1878f940ebdc2670293130d700e7f6bc7be4b587ecd3d86dbc946a51fcec57",
   "includes/class-wpav-user-guard.php": "693ff989cc2a68301e3f40c433d1260362628263b29b59c778baa0d1d07b71a8",
-  "includes/class-wpav-utils.php": "5d3b0d7fdfea236cc44f83db298d92b683a2b5a278033dcf4ce2b616b4770eaa",
+  "includes/class-wpav-utils.php": "e351af0a7a5d4e00cdd2986815a4bfc5d322feb59d71bb801d3ce0e923fde12d",
   "includes/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
   "index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
   "languages/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
-  "readme.txt": "ee49970f9119945aff15a43b54f5dc029824e37faac992a7b7902a75532268e1",
+  "readme.txt": "30fa07717036478113913b82e37650e2cf6ea16451d2bb2b31fedbaa9bcfa418",
   "uninstall.php": "8d4ba793898b31310038bec9324321ad39923133ca297c7d03d14026c1b6746b",
-  "wpav.php": "d9a8a582cff5ae4516f095dad5cb3ef085547646ea9a7b9e49ce9893dcba719d"
+  "wpav.php": "ac816c690923ad09c984f991ef453151f150e1b667ee25eec3cd41baaa8f47f5"
  },
  "version": "1.0.0"
 }

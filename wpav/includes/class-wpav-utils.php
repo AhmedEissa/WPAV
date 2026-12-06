@@ -14,6 +14,22 @@ class WPAV_Utils {
 
 	const SEVERITIES = array( 'info', 'low', 'medium', 'high', 'critical' );
 
+	/**
+	 * Publisher's website, and its copyright notice (HTML).
+	 */
+	const PUBLISHER_URL = 'https://app-one.co.uk';
+	const COPYRIGHT     = '&copy;Copyright 2026, AppOne Microservices UK Limited.';
+
+	/**
+	 * The copyright notice as a link to the publisher's website.
+	 *
+	 * @param string $style Inline CSS for the link (e-mails have no stylesheet).
+	 * @return string HTML.
+	 */
+	public static function copyright_link( $style = '' ) {
+		return '<a href="' . esc_url( self::PUBLISHER_URL ) . '" target="_blank" rel="noopener"' . ( '' !== $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . '>' . self::COPYRIGHT . '</a>';
+	}
+
 	/* ------------------------------------------------------------------
 	 * Paths
 	 * ------------------------------------------------------------------ */
