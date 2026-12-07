@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       WPAV - WordPress AntiVirus with AI
+ * Plugin Name:       AppOne Antivirus with AI Support for WordPress
  * Description:       AI-powered antivirus for WordPress. Verifies core, plugin and theme files against the official originals, analyses suspicious PHP code with Claude (Anthropic API), quarantines malware, blocks unauthorized administrator accounts, hardens the site and emails health reports.
  * Version:           1.0.1
  * Requires at least: 5.8

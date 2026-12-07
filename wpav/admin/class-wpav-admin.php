@@ -312,7 +312,7 @@ class WPAV_Admin {
 		$health = WPAV_Health::score();
 		$page   = self::current_page();
 		echo '<div class="wpav-header">';
-		echo '<a class="wpav-brand" href="' . esc_url( WPAV_Utils::admin_url() ) . '"><img src="' . esc_url( WPAV_URL . 'assets/images/logo.png' ) . '" alt="WPAV – WordPress AntiVirus with AI" width="152" height="80"></a>';
+		echo '<a class="wpav-brand" href="' . esc_url( WPAV_Utils::admin_url() ) . '"><img src="' . esc_url( WPAV_URL . 'assets/images/logo.png' ) . '" alt="AppOne Antivirus with AI Support for WordPress" width="132" height="72"></a>';
 		echo '<div class="wpav-header-title"><h1>' . esc_html( $title ) . '</h1><span class="wpav-version">WPAV ' . esc_html( WPAV_VERSION ) . '</span></div>';
 		echo '<a class="wpav-header-health wpav-grade-' . esc_attr( $health['grade'] ) . '" href="' . esc_url( WPAV_Utils::admin_url() ) . '" title="' . esc_attr__( 'Health score', 'wpav' ) . '"><strong>' . (int) $health['score'] . '</strong><span>' . esc_html( $health['label'] ) . '</span></a>';
 		echo '</div>';

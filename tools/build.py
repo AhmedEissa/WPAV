@@ -90,73 +90,73 @@ def build_manifest():
     print("manifest: %d files" % len(files))
 
 
-def build_images():
-    from PIL import Image  # noqa: E402
+LOGO_ARTWORK = os.path.join(ROOT, "assets", "images", "AppOne Antivirus AI Protection.png")
 
-    src_path = os.path.join(ROOT, "assets", "images", "AI-Powered WordPress Antivirus Shield.png")
+
+def build_images():
+    """Logo, e-mail logo and shield icons from the artwork in assets/images.
+
+    The artwork is the shield on the left and the name on the right, on a white
+    background. Only the white around the artwork becomes transparent; white
+    lettering on the coloured bars stays white.
+    """
+    try:
+        import numpy as np
+        from PIL import Image
+        from scipy import ndimage
+    except ImportError:
+        raise SystemExit("images: needs Pillow, NumPy and SciPy (pip install pillow numpy scipy)")
+
     out_dir = os.path.join(PLUGIN, "assets", "images")
     os.makedirs(out_dir, exist_ok=True)
-    img = Image.open(src_path).convert("RGBA")
+    rgb = np.asarray(Image.open(LOGO_ARTWORK).convert("RGB"))
+    h, w = rgb.shape[:2]
+    low = rgb.min(axis=2).astype(np.int32)  # 255 = white
 
     # Trim the white margin around the artwork.
-    px = img.load()
-    w, h = img.size
-    def is_bg(p):
-        return p[3] < 10 or (p[0] > 245 and p[1] > 245 and p[2] > 245)
-    xs, ys = [], []
-    step = 2
-    for y in range(0, h, step):
-        for x in range(0, w, step):
-            if not is_bg(px[x, y]):
-                xs.append(x)
-                ys.append(y)
-    box = (max(0, min(xs) - 8), max(0, min(ys) - 8), min(w, max(xs) + 9), min(h, max(ys) + 9))
-    art = img.crop(box)
-    print("artwork box", box, "size", art.size)
+    ys, xs = np.nonzero(low <= 245)
+    box = tuple(int(v) for v in (max(0, xs.min() - 8), max(0, ys.min() - 8), min(w, xs.max() + 9), min(h, ys.max() + 9)))
+    print("artwork box", box)
 
-    def make_transparent(im):
-        im = im.copy()
-        data = im.load()
-        for y in range(im.size[1]):
-            for x in range(im.size[0]):
-                r, g, b, a = data[x, y]
-                m = min(r, g, b)
-                if m > 235:
-                    # Fade near-white pixels into transparency (smooth anti-aliased edge).
-                    alpha = int(max(0, min(255, (255 - m) * 255 / 20)))
-                    data[x, y] = (r, g, b, min(a, alpha))
-        return im
+    # Background: the near-white pixels connected to the edge of the picture.
+    # They fade into transparency (smooth anti-aliased edges); the rest is opaque.
+    near_white, _ = ndimage.label(low > 235)
+    edge = np.unique(np.concatenate([near_white[0], near_white[-1], near_white[:, 0], near_white[:, -1]]))
+    background = np.isin(near_white, edge[edge > 0])
+    alpha = np.where(background, np.clip((255 - low) * 255 // 20, 0, 255), 255).astype(np.uint8)
 
     def fit(im, max_w, max_h):
         im = im.copy()
         im.thumbnail((max_w, max_h), Image.LANCZOS)
         return im
 
-    full = make_transparent(art)
-    fit(full, 640, 200).save(os.path.join(out_dir, "logo.png"), optimize=True)
-    # E-mails: white background is fine (mail clients), 360 px wide max.
-    email = art.copy().convert("RGB")
-    email = fit(email, 360, 120)
-    # 128-colour palette: looks the same, a third of the size (it is embedded
-    # in every alert e-mail).
+    logo = fit(Image.fromarray(np.dstack([rgb, alpha])).crop(box), 640, 200)
+    logo.save(os.path.join(out_dir, "logo.png"), optimize=True)
+    # E-mails: on white (mail clients), with a 128-colour palette: it looks the
+    # same at a third of the size (it is embedded in every alert e-mail).
+    email = fit(Image.fromarray(rgb).crop(box), 360, 120)
     email = email.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG)
     email.save(os.path.join(out_dir, "logo-email.png"), optimize=True)
 
-    # Shield: the left-most square-ish part of the artwork when the logo is wide.
-    aw, ah = art.size
-    if aw > ah * 1.4:
-        # The shield ends at about 42 % of the width, before the "WordPress" text.
-        cut = int(aw * 0.425)
-        part = art.crop((0, 0, cut, ah))
-        side = max(cut, ah)
-        shield = Image.new("RGBA", (side, side), (255, 255, 255, 255))
-        shield.paste(part, ((side - cut) // 2, (side - ah) // 2))
-    else:
-        shield = art
-    shield = make_transparent(shield)
-    fit(shield, 256, 256).save(os.path.join(out_dir, "shield.png"), optimize=True)
-    fit(shield, 64, 64).save(os.path.join(out_dir, "shield-64.png"), optimize=True)
-    print("images written to", out_dir)
+    # Shield: the biggest clearly coloured shape. It does not touch the name, so
+    # it is cut out with a few pixels of its glow and nothing of the lettering.
+    strong = low <= 200
+    shapes, count = ndimage.label(strong, structure=np.ones((3, 3)))
+    sizes = ndimage.sum(strong, shapes, range(1, count + 1))
+    shield = ndimage.binary_fill_holes(shapes == int(np.argmax(sizes)) + 1)
+    if np.nonzero(shield.any(axis=0))[0].max() > w // 2:
+        raise SystemExit("images: the biggest shape is not the shield on the left; check the artwork")
+    keep = np.clip((12 - ndimage.distance_transform_edt(~shield)) / 4, 0, 1)
+    keep[ndimage.binary_dilation(strong & ~shield, iterations=2)] = 0
+    shield_alpha = (alpha * keep).astype(np.uint8)
+    ys, xs = np.nonzero(shield_alpha)
+    part = Image.fromarray(np.dstack([rgb, shield_alpha])).crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+    side = max(part.size)
+    square = Image.new("RGBA", (side, side), (255, 255, 255, 0))
+    square.paste(part, ((side - part.size[0]) // 2, (side - part.size[1]) // 2))
+    fit(square, 256, 256).save(os.path.join(out_dir, "shield.png"), optimize=True)
+    fit(square, 64, 64).save(os.path.join(out_dir, "shield-64.png"), optimize=True)
+    print("images written to", out_dir, "- logo", logo.size, "e-mail logo", email.size)
 
 
 def build_zip():

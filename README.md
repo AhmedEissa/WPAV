@@ -1,8 +1,8 @@
-<p align="center"><img src="wpav/assets/images/logo.png" alt="WPAV – WordPress AntiVirus with AI" width="300"></p>
+<p align="center"><img src="assets/images/AppOne%20Antivirus%20AI%20Protection.png" alt="AppOne Antivirus with AI Support for WordPress" width="360"></p>
 
-# WPAV – WordPress AntiVirus with AI
+# AppOne Antivirus with AI Support for WordPress
 
-WPAV is a security plugin for WordPress sites that were hacked, or that must not be hacked again. It checks every file against the official originals, reads suspicious PHP code itself and asks Claude (through the site owner's own Anthropic API key) for a second opinion, removes what is malicious, stops administrator accounts that nobody approved, and keeps the owner informed by e-mail.
+AppOne Antivirus with AI Support for WordPress (WPAV for short) is a security plugin for WordPress sites that were hacked, or that must not be hacked again. It checks every file against the official originals, reads suspicious PHP code itself and asks Claude (through the site owner's own Anthropic API key) for a second opinion, removes what is malicious, stops administrator accounts that nobody approved, and keeps the owner informed by e-mail.
 
 - **Version:** 1.0.1 · **Requires:** WordPress 5.8+, PHP 7.4+ (8.1+ recommended) · **License:** GPL-2.0-or-later
 
@@ -272,7 +272,7 @@ tools/
 assets/images/             original logo artwork
 ```
 
-Build (Python 3; `images` needs Pillow):
+Build (Python 3; `images` needs Pillow, NumPy and SciPy):
 
 ```bash
 python tools/build.py signatures   # data/signatures.json
@@ -288,4 +288,4 @@ Useful filters: `wpav_ai_prices` (price table used for cost estimates), `wpav_ai
 
 ---
 
-WPAV is not affiliated with or endorsed by WordPress.org or Anthropic. WordPress is a trademark of the WordPress Foundation; Claude is a trademark of Anthropic.
+AppOne Antivirus with AI Support for WordPress (WPAV) is an independent product of AppOne Microservices UK Limited. It is not affiliated with or endorsed by the WordPress Foundation, WordPress.org or Anthropic. WordPress is a trademark of the WordPress Foundation; Claude is a trademark of Anthropic.

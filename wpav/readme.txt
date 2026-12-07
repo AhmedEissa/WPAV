@@ -1,4 +1,4 @@
-=== WPAV - WordPress AntiVirus with AI ===
+=== AppOne Antivirus with AI Support for WordPress ===
 Contributors: wpav
 Tags: security, malware, antivirus, malware scanner, ai
 Requires at least: 5.8
@@ -12,7 +12,7 @@ Finds and removes malware, verifies every file against the official originals, e
 
 == Description ==
 
-WPAV is built for sites that were hacked and must stay clean.
+AppOne Antivirus with AI Support for WordPress (WPAV for short) is built for sites that were hacked and must stay clean.
 
 * **File integrity:** every WordPress core file is compared with the official checksums, plugins and themes from WordPress.org with their official releases. Modified, unknown and missing files are reported.
 * **Malware detection:** signatures plus a PHP code analyser that reads the structure of the code, so obfuscated backdoors, web shells, loaders hidden in images and code that creates administrator accounts are found.
@@ -64,7 +64,7 @@ WPAV connects to these services:
 
 [©Copyright 2026, AppOne Microservices UK Limited.](https://app-one.co.uk)
 
-WPAV is free software, released under the GNU General Public License version 2 or later.
+AppOne Antivirus with AI Support for WordPress (WPAV) is free software, released under the GNU General Public License version 2 or later. It is an independent product of AppOne Microservices UK Limited and is not affiliated with or endorsed by the WordPress Foundation, WordPress.org or Anthropic. WordPress is a trademark of the WordPress Foundation; Claude is a trademark of Anthropic.
 
 == Changelog ==
 

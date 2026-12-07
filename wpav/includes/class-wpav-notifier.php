@@ -879,7 +879,7 @@ class WPAV_Notifier {
 		$h .= '<body style="margin:0;padding:0;background:#eef1f5;">';
 		$h .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f5;"><tr><td align="center" style="padding:24px 12px;">';
 		$h .= '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:10px;overflow:hidden;' . $font . 'color:#1d2327;">';
-		$h .= '<tr><td style="padding:18px 24px 10px;"><img src="' . esc_url( $logo ) . '" width="152" height="80" alt="WPAV" style="display:block;border:0;width:152px;height:80px;"></td></tr>';
+		$h .= '<tr><td style="padding:18px 24px 10px;"><img src="' . esc_url( $logo ) . '" width="165" height="90" alt="AppOne Antivirus with AI Support for WordPress" style="display:block;border:0;width:165px;height:90px;"></td></tr>';
 		$h .= '<tr><td style="background:' . $color . ';color:#ffffff;padding:9px 24px;font-size:13px;font-weight:600;">' . esc_html( self::severity_label( $m['severity'] ) ) . ' &middot; ' . esc_html( $site ) . '</td></tr>';
 		$h .= '<tr><td style="padding:22px 24px 8px;">';
 		$h .= '<h1 style="margin:0 0 12px;font-size:21px;line-height:1.3;font-weight:700;">' . esc_html( $m['title'] ) . '</h1>';
@@ -940,7 +940,7 @@ class WPAV_Notifier {
 		$h .= '</td></tr>';
 		$h .= '<tr><td style="padding:16px 24px;background:#f6f7f7;font-size:12px;line-height:1.5;color:#646970;">';
 		/* translators: %s: site address */
-		$h .= esc_html( sprintf( __( 'Sent by the WPAV security plugin on %s.', 'wpav' ), home_url( '/' ) ) ) . ' ';
+		$h .= esc_html( sprintf( __( 'Sent by AppOne Antivirus with AI Support for WordPress (WPAV) on %s.', 'wpav' ), home_url( '/' ) ) ) . ' ';
 		$h .= '<a href="' . esc_url( WPAV_Utils::admin_url( 'settings', array( 'tab' => 'notifications' ) ) ) . '" style="color:#2271b1;">' . esc_html__( 'Choose which e-mails you get', 'wpav' ) . '</a>';
 		$h .= '<br>' . WPAV_Utils::copyright_link( 'color:#646970;' );
 		$h .= '</td></tr></table></td></tr></table></body></html>';
