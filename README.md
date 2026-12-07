@@ -47,7 +47,7 @@ WPAV is a security plugin for WordPress sites that were hacked, or that must not
 
 ## Installation
 
-1. Download `wpav-1.0.1.zip` (from `dist/` after building, see [Development](#development)).
+1. Download `wpav-1.0.1.zip` from the [latest release](https://github.com/AhmedEissa/WPAV/releases/latest), or build it yourself (see [Development](#development)).
 2. In WordPress go to **Plugins → Add New → Upload Plugin**, choose the ZIP and click **Install Now**, then **Activate**.
 3. WPAV records the administrator accounts that exist now as approved, protects the uploads folder and starts the first full scan in the background within about two minutes. You get an e-mail with the result.
 4. Open **WPAV → Accounts** and check the list. If an account is not yours or your developer's, delete it there.
