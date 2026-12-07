@@ -4,7 +4,7 @@ Tags: security, malware, antivirus, malware scanner, ai
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,11 @@ WPAV connects to these services:
 AppOne Antivirus with AI Support for WordPress (WPAV) is free software, released under the GNU General Public License version 2 or later. It is an independent product of AppOne Microservices UK Limited and is not affiliated with or endorsed by the WordPress Foundation, WordPress.org or Anthropic. WordPress is a trademark of the WordPress Foundation; Claude is a trademark of Anthropic.
 
 == Changelog ==
+
+= 1.0.2 =
+* Change: the plugin is now called "AppOne Antivirus with AI Support for WordPress". WPAV stays its short name in the menu, on its screens and in its e-mails.
+* Change: a new logo, which no longer uses the WordPress logo, on the WPAV screens and in the e-mails. It is shown a little larger so the longer name stays readable.
+* Change: the readme states that the plugin is an independent product of AppOne Microservices UK Limited, not affiliated with or endorsed by the WordPress Foundation, WordPress.org or Anthropic.
 
 = 1.0.1 =
 * New: the "WPAV – Website health" card on the WordPress Dashboard for administrators: health score, open issues per severity, the last full scan, up to three things to do and the threats dealt with so far.

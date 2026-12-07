@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       AppOne Antivirus with AI Support for WordPress
  * Description:       AI-powered antivirus for WordPress. Verifies core, plugin and theme files against the official originals, analyses suspicious PHP code with Claude (Anthropic API), quarantines malware, blocks unauthorized administrator accounts, hardens the site and emails health reports.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            AppOne Microservices UK Limited
@@ -21,7 +21,7 @@ if ( defined( 'WPAV_VERSION' ) ) {
 	return; // Another copy of the plugin is already loaded.
 }
 
-define( 'WPAV_VERSION', '1.0.1' );
+define( 'WPAV_VERSION', '1.0.2' );
 define( 'WPAV_DB_VERSION', 1 );
 define( 'WPAV_FILE', __FILE__ );
 define( 'WPAV_DIR', plugin_dir_path( __FILE__ ) );
