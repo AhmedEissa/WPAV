@@ -4,7 +4,7 @@ Tags: security, malware, antivirus, malware scanner, ai
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,12 @@ WPAV connects to these services:
 WPAV is free software, released under the GNU General Public License version 2 or later.
 
 == Changelog ==
+
+= 1.0.1 =
+* New: the "WPAV – Website health" card on the WordPress Dashboard for administrators: health score, open issues per severity, the last full scan, up to three things to do and the threats dealt with so far.
+* New: "©Copyright 2026, AppOne Microservices UK Limited.", linked to https://app-one.co.uk, on the WPAV screens and in the e-mails; the Plugins screen names AppOne Microservices UK Limited as the author.
+* Fix: on database servers that accept only small statements (max_allowed_packet: 1 MB in XAMPP, 4 MB by default in MySQL 5.7), caching a large official file no longer fails and drops the database connection. Such a file is kept for the current request only.
+* Improvement: official files are cached as compressed bytes, a quarter to a third smaller and with much less memory in use.
 
 = 1.0.0 =
 * First release.

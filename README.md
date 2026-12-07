@@ -4,7 +4,7 @@
 
 WPAV is a security plugin for WordPress sites that were hacked, or that must not be hacked again. It checks every file against the official originals, reads suspicious PHP code itself and asks Claude (through the site owner's own Anthropic API key) for a second opinion, removes what is malicious, stops administrator accounts that nobody approved, and keeps the owner informed by e-mail.
 
-- **Version:** 1.0.0 · **Requires:** WordPress 5.8+, PHP 7.4+ (8.1+ recommended) · **License:** GPL-2.0-or-later
+- **Version:** 1.0.1 · **Requires:** WordPress 5.8+, PHP 7.4+ (8.1+ recommended) · **License:** GPL-2.0-or-later
 
 ---
 
@@ -47,7 +47,7 @@ WPAV is a security plugin for WordPress sites that were hacked, or that must not
 
 ## Installation
 
-1. Download `wpav-1.0.0.zip` (from `dist/` after building, see [Development](#development)).
+1. Download `wpav-1.0.1.zip` (from `dist/` after building, see [Development](#development)).
 2. In WordPress go to **Plugins → Add New → Upload Plugin**, choose the ZIP and click **Install Now**, then **Activate**.
 3. WPAV records the administrator accounts that exist now as approved, protects the uploads folder and starts the first full scan in the background within about two minutes. You get an e-mail with the result.
 4. Open **WPAV → Accounts** and check the list. If an account is not yours or your developer's, delete it there.
